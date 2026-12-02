@@ -1,0 +1,86 @@
+name: Deploy FSM Serialization Pages
+
+on:
+  push:
+    branches:
+      - development
+    paths:
+      - "docs/**"
+      - "Gallery.md"
+      - "README.md"
+      - ".github/workflows/pages-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout development
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Validate site entry point and local links
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s docs/index.html
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          root = Path("docs")
+          entry = root / "index.html"
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.local = []
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key in ("href", "src") and value:
+                          self.local.append(value)
+
+          parser = Links()
+          parser.feed(entry.read_text(encoding="utf-8"))
+          missing = []
+          for value in parser.local:
+              parsed = urlparse(value)
+              if parsed.scheme or parsed.netloc or value.startswith(("#", "data:")):
+                  continue
+              target = (entry.parent / parsed.path).resolve()
+              if parsed.path and not target.exists():
+                  missing.append(value)
+          if missing:
+              raise SystemExit("Missing local site assets: " + ", ".join(missing))
+          print(f"Validated {len(parser.local)} entry-point links/assets.")
+          PY
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
