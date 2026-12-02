@@ -2,6 +2,8 @@
 
 # FSM_Serialization Gallery
 
+[**Open the interactive GitHub Pages experience ↗**](https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/)
+
 FSM_Serialization is the explicit byte boundary between domain meaning and binary representation. This gallery links the runnable proof, architectural explanation, API contracts, and visual walkthroughs.
 
 ## Start here
