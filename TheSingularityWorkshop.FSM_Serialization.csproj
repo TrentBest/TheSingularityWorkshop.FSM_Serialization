@@ -24,7 +24,9 @@
 
   <ItemGroup>
     <Compile Remove="TheSingularityWorkshop.FSM_Serialization.Tests\**" />
+    <Compile Remove="samples\**" />
     <None Remove="TheSingularityWorkshop.FSM_Serialization.Tests\**" />
+    <None Remove="samples\**" />
     <None Include="README.md" Pack="true" PackagePath="" />
     <None Include="LICENSE.txt" Pack="true" PackagePath="" />
     <None Include="Gallery.md" Pack="true" PackagePath="" />
