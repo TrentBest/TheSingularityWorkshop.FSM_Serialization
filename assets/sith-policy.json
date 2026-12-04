@@ -6,18 +6,14 @@
     "master"
   ],
   "actual_branches": [
-    "chore/standardize-ci-fsm-serialization",
     "development",
-    "docs/benchmarking",
-    "docs/readme-standard",
-    "hardening/manual-nuget-publication",
     "master",
     "work/experience-container-format-spec",
     "work/experience-container-reader-prototype"
   ],
-  "branch_count": 8,
+  "branch_count": 4,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-03T03:46:11Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47030137974",
-  "triggering_commit": "5368dc7f67ab98fead7bb06783a509ca18e7ab78"
+  "evaluated_at": "2026-12-04T02:12:20Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47249694936",
+  "triggering_commit": "a838929961408792d1c677578ecc4a7017817f99"
 }
