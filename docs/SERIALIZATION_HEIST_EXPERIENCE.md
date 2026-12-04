@@ -19,7 +19,7 @@ Bytes do not explain themselves. A reader recovers meaning only by applying a kn
 
 StoryBuilder owns the narrative wrapper: mission framing, scene progression, authored choices, character/voice, continuity, replayable campaign structure, and Workshop navigation.
 
-FSM_Serialization owns technical truth: byte-stream contracts, Pack/Unpack behavior, exact-read semantics, examples, tests, and supported-guarantee boundaries.
+FSM_Serialization owns technical truth: byte-stream contracts, Pack/Unpack behavior, exact-read semantics, examples, tests, and supported-guarantee boundaries. Serialization defines representation, not destination authority: successful packing, storage, transport, composition, or loading does not grant permission to publish into the parent Workshop namespace. Parent admission belongs to the Workshop Experience; child ecosystems retain authority over their own namespaces.
 
 This browser mission remains a **pedagogical simulation** of the package's documented principles. It uses browser byte primitives to make the mechanics visible; it is not executing the .NET package. A package-backed xUnit fixture now exercises the real .NET contracts in [SerializationHeistProofTests.cs](../TheSingularityWorkshop.FSM_Serialization.Tests/SerializationHeistProofTests.cs): exact golden bytes, reconstruction into a distinct object, and rejection of every truncated prefix without partial target mutation. The browser simulation and the .NET test are separate proof surfaces; neither is presented as the other.
 
