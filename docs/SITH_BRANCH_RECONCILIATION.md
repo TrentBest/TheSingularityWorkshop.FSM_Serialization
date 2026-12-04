@@ -86,3 +86,23 @@ The Sith Policy workflow evaluated commit 0eefbc69c5054968829fd5e51eb723d59abcaa
 The same development commit passed package CI (https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47071263372) and Pages deployment (https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47071263389).
 
 **Updated handoff:** none of the six surplus branches is declared deletion-ready by this revalidation. Preserve both experience-container branches while their work is reviewed; inspect the remaining four branch diffs before any manual deletion. The repository owner remains the only actor who deletes branches.
+---
+
+## Review of the four older branches — 4 December 2026
+
+All four older branches were reviewed against the current development tree and their changed files were inspected. Their branch-specific changes are now understood well enough to classify; none needs to be merged wholesale.
+
+| Branch | Reviewed content | Assessment | Owner handoff |
+|---|---|---|---|
+| chore/standardize-ci-fsm-serialization | One workflow change: older .NET 8 build setup and unpinned action references; development now targets .NET 10, pins actions to commit SHAs, enforces coverage thresholds, and includes the current gated publish job | Superseded; do not restore the old workflow | Deletion candidate after owner review |
+| docs/benchmarking | Adds a 177-line timing narrative for package 0.1.0-alpha.2 on .NET 8 and historical hardware, plus stale README and workflow changes | The historical data is not a current package baseline. The companion benchmark repository now owns stable SER IDs, raw artifacts, and the evolving benchmark catalog. Preserve the methodology principles, not the stale timing claims | Deletion candidate after owner review |
+| docs/readme-standard | Replaces the current README with an older 1.0.0/.NET 8 narrative and older badge/workflow references; the theory change is minor and already represented by current documentation | Superseded by the current .NET 10 / 1.0.1 README and interactive Pages experience | Deletion candidate after owner review |
+| hardening/manual-nuget-publication | Separate manual publish workflow using .NET 8 and no current SHA pinning | Superseded by the existing build workflow's manual publish input, which defaults false and is restricted to development after build/test | Deletion candidate after owner review |
+
+The four branches are respectively 1, 4, 5, and 2 commits ahead of their merge bases and 164–170 commits behind current development. Their unique file changes have been reviewed; do not merge these branches wholesale. The useful benchmarking evidence discipline has been carried forward into the companion benchmark repository, rather than importing old performance numbers into this package's current documentation.
+
+### Cross-repository benchmark integration finding
+
+The companion repository's benchmark run 47244919281 checked out source commit f27ce452742636b39f004191205fb26375a2358a. Its source restore and package tests succeeded (39/39), but the development-source benchmark lane failed because the benchmark harness project targets net8.0 while this package now targets net10.0 (NU1201). This is a harness target-framework mismatch, not a package test failure. No current development-source performance result is available from that run. See https://github.com/TrentBest/FSM_Serialization_Benchmarks/actions/runs/47244919281.
+
+**Branch handoff after review:** the four older branches are now deletion candidates for the repository owner; the two experience-container branches remain preserved pending format/code review. There are still eight branches until the owner manually removes any surplus branches. No branch has been deleted.
