@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="TheSingularityWorkshop.FSM_Serialization.csproj" />
   <Project Path="TheSingularityWorkshop.FSM_Serialization.Tests/TheSingularityWorkshop.FSM_Serialization.Tests.csproj" Id="f01e7f3c-8359-4dbd-b822-b4acd4fcf767" />
+  <Project Path="samples/SerializationHeist/SerializationHeist.csproj" />
 </Solution>
