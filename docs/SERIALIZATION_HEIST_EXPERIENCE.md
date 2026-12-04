@@ -21,7 +21,7 @@ StoryBuilder owns the narrative wrapper: mission framing, scene progression, aut
 
 FSM_Serialization owns technical truth: byte-stream contracts, Pack/Unpack behavior, exact-read semantics, examples, tests, and supported-guarantee boundaries.
 
-This first browser mission is a **pedagogical simulation** of the package's documented principles. It uses browser byte primitives to make the mechanics visible; it is not executing the .NET package. A future executable proof must call the repository's real .NET contracts through a verified demo/test artifact. Keep that distinction visible.
+This browser mission remains a **pedagogical simulation** of the package's documented principles. It uses browser byte primitives to make the mechanics visible; it is not executing the .NET package. A package-backed xUnit fixture now exercises the real .NET contracts in [SerializationHeistProofTests.cs](../TheSingularityWorkshop.FSM_Serialization.Tests/SerializationHeistProofTests.cs): exact golden bytes, reconstruction into a distinct object, and rejection of every truncated prefix without partial target mutation. The browser simulation and the .NET test are separate proof surfaces; neither is presented as the other.
 
 ## Visitor arc
 
