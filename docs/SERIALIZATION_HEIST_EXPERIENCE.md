@@ -1,0 +1,76 @@
+# The Serialization Heist — Experience Brief
+
+**Status:** First playable concept / domain-owned design draft  
+**Narrative coordination:** StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21)  
+**Domain work item:** [FSM_Serialization #13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/issues/13)  
+**Experience route:** [serialization-heist.html](serialization-heist.html)
+
+## The premise
+
+A valuable object must cross a boundary. Its process is shutting down; references, open handles, caches, and runtime identity cannot follow. The recovery engineer has one chance to preserve the information that matters.
+
+The visitor inspects the source object, decides what is meaningful, constructs its byte representation, transmits only bytes, and reconstructs a new object on the far side.
+
+**The object does not travel. Its representation does.**
+
+Bytes do not explain themselves. A reader recovers meaning only by applying a known representation contract.
+
+## StoryBuilder relationship
+
+StoryBuilder owns the narrative wrapper: mission framing, scene progression, authored choices, character/voice, continuity, replayable campaign structure, and Workshop navigation.
+
+FSM_Serialization owns technical truth: byte-stream contracts, Pack/Unpack behavior, exact-read semantics, examples, tests, and supported-guarantee boundaries.
+
+This first browser mission is a **pedagogical simulation** of the package's documented principles. It uses browser byte primitives to make the mechanics visible; it is not executing the .NET package. A future executable proof must call the repository's real .NET contracts through a verified demo/test artifact. Keep that distinction visible.
+
+## Visitor arc
+
+1. **Arrival — the disappearing object.** A process is going dark. The visitor must preserve meaning without carrying the original runtime object.
+2. **Cargo inspection — what deserves to survive?** Choose semantic fields; exclude caches, open streams, sockets, and object identity.
+3. **Format design — bytes need a grammar.** Define field order, widths, byte order, and encoding. The domain owner—not a generic serializer—owns these decisions.
+4. **Pack — turn meaning into a sequence.** Reveal offsets, widths, values, and hexadecimal bytes.
+5. **Transit — the boundary is not always kind.** Control how many bytes arrive. A truncated fixed-width read must fail safely; never pad or guess.
+6. **Reconstruction — a new object, preserved meaning.** Compare semantic invariants, not object reference identity.
+7. **Evolution — tomorrow's reader.** Distinguish semantic version, representation/format version, and dependency version. Compatibility is an explicit policy: strict rejection, version dispatch, migration, or a documented compatibility window.
+8. **Debrief — prove what happened.** Show chosen layout, simulated bytes, transfer completeness, reconstruction result, and links to source/tests/theory/evidence.
+
+## Game mechanics
+
+- Each scene unlocks after a meaningful decision or inspection.
+- Score rewards correct semantic selection, explicit layout, rejection of truncated data, and understanding of round-trip identity.
+- Replay lets visitors change byte order or deliberately damage the transfer.
+- Short reads, missing bytes, and compatibility mismatches are visible incidents with explanations—not arbitrary red X marks.
+- No trivia gate: visitors manipulate a representation and observe the result.
+- Keyboard operation, visible focus, reduced-motion support, readable contrast, and no audio dependency are required.
+
+## Technical truth and scope
+
+The repository currently provides:
+- IBinaryPackable, IBinaryUnpackable, and their combined IBinarySerializable capability;
+- IBinaryStream, MemoryBinaryStream, and StreamBinaryStream;
+- exact-read behavior that loops across short reads and throws EndOfStreamException when input ends early;
+- tests for byte fidelity, stream positioning, short reads, and disposal.
+
+The primitive package does **not** define a universal schema, infer object graphs, own storage or transport, choose application semantics, or provide a schema registry/migration engine. Determinism, canonicalization, compatibility, resource limits, and atomic reconstruction must be specified by the domain format owner where needed.
+
+The separate .experience container proposal and reader prototype remain review material, not a frozen public format contract. They are not prerequisites for this first mission.
+
+## Ownership map
+
+- **StoryBuilder:** mission narrative, scenes, choices, voice, continuity, replay structure, Workshop navigation.
+- **FSM_Serialization:** byte-operation truth, domain examples, tests, implementation claims, technical evidence.
+- **GUI / GUI.SVG / Renderer / Visualize:** possible later presentation tools only where a real model or interaction contract exists; no fake live telemetry.
+- **Host / storage / transport:** separate boundaries, not silently absorbed into serialization.
+
+The mission should become a destination in the Workshop's systems wing and connect naturally to the Performance Laboratory while retaining FSM_Serialization's distinct identity.
+
+## Acceptance gates
+
+1. Browser mission completes end-to-end on desktop and mobile.
+2. Every displayed byte is generated from selected values and explicit layout.
+3. Truncated fixed-width input is rejected; partial data is never silently reconstructed.
+4. Round-trip comparison distinguishes semantic equality from object identity.
+5. Browser model is labelled illustrative and links to the real .NET implementation/tests.
+6. Keyboard navigation, reduced motion, and no-audio operation work.
+7. Pages build/deploy evidence is separate from package CI evidence.
+8. StoryBuilder reviews scene grammar and destination placement before narrative canon is declared.
