@@ -53,3 +53,36 @@ PRs [#2](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/p
 **Manual branch handoff:** the four surplus branches are ready for the repository owner to delete manually. No branch has been deleted by this work.  
 **Package publication:** not performed or authorized by this work.  
 **Readiness estimate:** 90% — final documentation commit `51d578a1799206365979baa49209f5c26d98bda6` passed CI in [run 40163786120](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/40163786120). The resulting artifact was inspected and contains both version 1.0.1 packages; the `.snupkg` contains a PDB, package metadata points to the tested commit, and the internal ledger is excluded from the `.nupkg`. Remaining work is repository-owner review and the owner's manual deletion of the four reconciled surplus branches. NuGet publication still requires explicit approval.
+
+---
+
+## Revalidation — 3 December 2026
+
+This section supersedes the earlier four-branch manual-deletion handoff above. A fresh branch inventory and ref comparison against active development head 0eefbc69c5054968829fd5e51eb723d59abcaa78 found **eight branches**, not six:
+
+| Branch | Ahead | Behind | Distinct changed paths reported | Current disposition |
+|---|---:|---:|---|---|
+| development | — | — | — | Keep |
+| master | — | — | Release line; do not modify | Keep |
+| chore/standardize-ci-fsm-serialization | 1 | 163 | .github/workflows/build.yml | Re-review before owner deletion |
+| docs/benchmarking | 4 | 169 | .github/workflows/build.yml, README.md, docs/BENCHMARKING.md | Re-review before owner deletion |
+| docs/readme-standard | 5 | 163 | .github/workflows/build.yml, README.md, docs/THEORY.md | Re-review before owner deletion |
+| hardening/manual-nuget-publication | 2 | 169 | .github/workflows/build.yml, .github/workflows/publish.yml | Re-review before owner deletion |
+| work/experience-container-format-spec | 7 | 18 | docs/EXPERIENCE_CONTAINER_FORMAT.md | Preserve pending format review |
+| work/experience-container-reader-prototype | 38 | 18 | Header, directory, writer, verified/Brotli streams, assembly metadata, and five focused test files | Preserve pending code review and integration decision |
+
+The four documentation/CI branches are substantially behind current development and still report unique changed paths. Their earlier reconciliation notes are historical; they are not sufficient evidence for deletion now. Review their exact remaining diffs before the owner removes them.
+
+The two experience-container branches share merge base da730f0e33239c6031e44fdcc5ee350ac57b385d and are each 18 commits behind current development. The format-spec branch contributes a 303-line proposal. It explicitly labels itself a proposal, not an implemented or frozen contract. Its layering assigns the generic byte envelope and bounded reader/writer primitives to FSM_Serialization while leaving Experience/MicroBundle semantics to their domain owners. That separation is consistent with the repository's intended responsibility boundary.
+
+The reader-prototype branch contributes 38 commits and the following implementation/test surface: a 64-byte fixed header parser, 80-byte directory-entry parsing and validation, container writer, bounded verified-section stream, Brotli section stream, and five focused test files. The header parser itself accepts only format 1.0 and applies size, alignment, reserved-byte, directory-range, and file-length checks. The directory implementation checks flags, section cardinality/identity, ordering, payload ranges, padding, and aggregate logical-size limits. These are substantive candidate foundations, but they remain on the prototype branch and have not been verified against current development or integrated into its package/test workflow.
+
+**Important distinction:** the proposal and prototype are not evidence of a released .experience contract. Keep the format provisional until the domain owners review the section registry and payload ownership, the implementation is reconciled with the proposal, and tests run on the current development line. Do not create a parallel public format version or publish a package from this work.
+
+### Current policy evidence
+
+The Sith Policy workflow evaluated commit 0eefbc69c5054968829fd5e51eb723d59abcaa78, found eight branches, and correctly failed the exact-two-branches gate: https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47071263492. No branch was deleted, no changes were made to master, and no package was published.
+
+The same development commit passed package CI (https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47071263372) and Pages deployment (https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47071263389).
+
+**Updated handoff:** none of the six surplus branches is declared deletion-ready by this revalidation. Preserve both experience-container branches while their work is reviewed; inspect the remaining four branch diffs before any manual deletion. The repository owner remains the only actor who deletes branches.
