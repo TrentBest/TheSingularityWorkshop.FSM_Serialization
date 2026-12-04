@@ -106,3 +106,24 @@ The four branches are respectively 1, 4, 5, and 2 commits ahead of their merge b
 The companion repository's benchmark run 47244919281 checked out source commit f27ce452742636b39f004191205fb26375a2358a. Its source restore and package tests succeeded (39/39), but the development-source benchmark lane failed because the benchmark harness project targets net8.0 while this package now targets net10.0 (NU1201). This is a harness target-framework mismatch, not a package test failure. No current development-source performance result is available from that run. See https://github.com/TrentBest/FSM_Serialization_Benchmarks/actions/runs/47244919281.
 
 **Branch handoff after review:** the four older branches are now deletion candidates for the repository owner; the two experience-container branches remain preserved pending format/code review. There are still eight branches until the owner manually removes any surplus branches. No branch has been deleted.
+
+## Live CI and benchmark-dispatch revalidation — 4 December 2026
+
+Development commit `8281e538b9b3d2653c0e91216dc9ba968feaf542` completed its package and Pages workflows successfully:
+
+- Package CI: [run 47247225550](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47247225550) — Release build succeeded with 0 warnings and 0 errors; 39/39 tests passed; line coverage 100.0%; branch coverage 100.0%. Version 1.0.1 `.nupkg` and `.snupkg` artifacts were built and uploaded. The `publish_nuget` job was skipped. No NuGet publication occurred.
+- Pages: [run 47247225523](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47247225523) — build and deploy jobs both succeeded.
+- CiAi Shadow Observation: [run 47247225513](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47247225513) — succeeded.
+- Sith Policy: [run 47247225519](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47247225519) — failed the exact-two-branches gate. The branch inventory remains eight; no branch was deleted.
+
+The Pages Evidence section now points to these current workflow runs and distinguishes successful observation from branch-policy compliance. The benchmark card now links to the companion catalog rather than a missing local `BENCHMARKING.md` page.
+
+### Companion benchmark dispatch diagnosis
+
+The companion repository, `TrentBest/FSM_Serialization_Benchmarks`, has a development branch whose harness project targets `net10.0` and whose benchmark workflow installs .NET 10. Its development branch last completed the CiAi host-adapter benchmark workflow successfully at [run 43690401883](https://github.com/TrentBest/FSM_Serialization_Benchmarks/actions/runs/43690401883).
+
+However, the companion repository's `master` branch remains the default branch and contains an older benchmark workflow/project targeting .NET 8. A `repository_dispatch` event is handled by the workflow definition on the default branch. Therefore the cross-repository dispatch from FSM_Serialization still enters the old .NET 8 harness, which cannot reference this package's .NET 10 project (NU1201). This explains why the earlier run's source tests passed but its benchmark-source restore failed.
+
+The companion repository is itself divergent: its development branch is 79 commits ahead and 58 behind master, and it currently has four branches (`development`, `master`, `docs/benchmarking`, and `work/experience-brotli-benchmarks`). Do not merge that divergence wholesale or edit master merely to make the dispatch pass. The right next step is to reconcile the companion repository's workflow/branch routing under the same two-branch policy, preserving its published-package baseline separately from its .NET 10 development-source lane. Until that is done, do not report current development-source performance numbers.
+
+**Current handoff:** four older branches remain owner-reviewed deletion candidates; preserve both experience-container branches pending format/code review. The companion benchmark dispatch is diagnosed but not yet repaired. No branches were deleted, master was not modified, and no package was published.
