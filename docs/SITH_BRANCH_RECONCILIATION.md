@@ -124,7 +124,7 @@ The companion repository, `TrentBest/FSM_Serialization_Benchmarks`, has a develo
 
 However, the companion repository's `master` branch remains the default branch and contains an older benchmark workflow/project targeting .NET 8. A `repository_dispatch` event is handled by the workflow definition on the default branch. Therefore the cross-repository dispatch from FSM_Serialization still enters the old .NET 8 harness, which cannot reference this package's .NET 10 project (NU1201). This explains why the earlier run's source tests passed but its benchmark-source restore failed.
 
-The companion repository is itself divergent: its development branch is 79 commits ahead and 58 behind master, and it currently has four branches (`development`, `master`, `docs/benchmarking`, and `work/experience-brotli-benchmarks`). Do not merge that divergence wholesale or edit master merely to make the dispatch pass. The right next step is to reconcile the companion repository's workflow/branch routing under the same two-branch policy, preserving its published-package baseline separately from its .NET 10 development-source lane. Until that is done, do not report current development-source performance numbers.
+The companion repository is itself divergent: its development branch is 79 commits ahead and 58 behind master, and it currently has four branches (`development`, `master`, `docs/benchmarking`, and `work/experience-brotli-benchmarks`). Do not merge that divergence wholesale or edit master merely to make the dispatch pass. The right next step is to reconcile the companion repository's workflow/branch routing under the same two-branch policy, preserving its published-package baseline separately from its .NET 10 development-source lane. A separate successful .NET 10 run on the companion development branch is now verified below and is applicable to the same package source code; the newer cross-repository dispatch remains blocked and should not be mistaken for a fresh benchmark.
 
 **Current handoff:** the four older branches reviewed earlier are no longer present in the live branch inventory. Only the two experience-container branches remain beyond `development` and `master`; preserve them until the format proposal and reader prototype are reconciled and the Sith policy outcome is deliberately resolved. The companion benchmark dispatch is diagnosed but not yet repaired. No branch was deleted by this work, master was not modified, and no package was published.
 
@@ -141,3 +141,23 @@ A fresh GitHub branch listing after the previous ledger update returns exactly f
 | `work/experience-container-reader-prototype` | Preserve pending reconciliation and current-development tests |
 
 The four older branches previously classified as owner deletion candidates are no longer present. The earlier eight-branch Sith Policy result remains valid for the commit and inventory it evaluated, but must not be presented as the current count. The next Sith Policy run will determine whether the present four-branch inventory is still failing, as expected, until the two experience branches are resolved. No branch deletion was performed by this work.
+
+
+### Validated .NET 10 benchmark evidence recovered — 4 December 2026
+
+The companion repository's development-branch workflow run [43690401883](https://github.com/TrentBest/FSM_Serialization_Benchmarks/actions/runs/43690401883) completed successfully on 15 November 2026. Its exact source SHA was `0522398bb02e047b30c480aebccac3920a537bdd`; its harness SHA was `8127a2eaafa91d1b92e10e69eb5fa34776f46ce8`. The run restored and built the source and harness on .NET 10, passed all 39 source tests, completed correctness-gated BenchmarkDotNet smoke, and collected five samples per lane for four independent round-trip payload-size workloads. All four CiAi benchmark-policy verdicts were `passed`.
+
+| Round-trip payload size | Candidate median (ns) | Pinned 0.1.0-alpha.2 baseline median (ns) | Median change | Samples per lane | CiAi |
+|---:|---:|---:|---:|---:|---|
+| 16 bytes | 55.38 | 55.91 | -0.95% | 5 / 5 | passed |
+| 1,024 bytes | 200.09 | 202.80 | -1.34% | 5 / 5 | passed |
+| 10,000 bytes | 1,534.34 | 1,549.63 | -0.99% | 5 / 5 | passed |
+| 100,000 bytes | 76,393.41 | 76,651.16 | -0.34% | 5 / 5 | passed |
+
+These are measured medians from the recorded runner and benchmark configuration, not universal performance guarantees. The comparison is the pinned historical NuGet package `0.1.0-alpha.2` versus the development-source candidate, not a comparison against the locally built 1.0.1 artifact.
+
+A commit comparison from source SHA `0522398bb02e047b30c480aebccac3920a537bdd` to `8281e538b9b3d2653c0e91216dc9ba968feaf542` shows 13 commits ahead and zero behind; the changed paths are documentation, workflow, and agent-instruction files only. No package source, project, or test file changed in that interval. This makes the successful run relevant to the same package implementation now at development head `8281e538`.
+
+The later cross-repository dispatch failure remains a separate workflow-routing defect: `repository_dispatch` executes the companion repository's default-branch workflow, which is still the older .NET 8 implementation. Do not edit the companion's master branch or merge its large divergent development branch merely to repair dispatch. Preserve the valid run and its raw artifact as historical evidence, and reconcile the companion's branch/workflow routing before requesting a fresh run against a newer source SHA.
+
+Artifact: `serialization-benchmark-evidence-43690401883-1` (14154292443; retained at time of inspection). The job logs contain the per-workload CiAi verdicts and provenance. No benchmark artifact or performance result was fabricated or modified.
