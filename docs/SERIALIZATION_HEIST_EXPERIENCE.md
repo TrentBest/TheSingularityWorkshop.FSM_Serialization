@@ -73,4 +73,4 @@ The mission should become a destination in the Workshop's systems wing and conne
 5. Browser model is labelled illustrative and links to the real .NET implementation/tests.
 6. Keyboard navigation, reduced motion, and no-audio operation work.
 7. Pages build/deploy evidence is separate from package CI evidence.
-8. StoryBuilder reviews scene grammar and destination placement before narrative canon is declared.
+8. Map the scenes to StoryBuilder’s shared grammar: Threshold (arrival), Encounter (cargo and pack), Understanding (byte report and reconstruction), Experiment (byte order and damaged transit), Adaptation (developer field assignment), and Passage (Performance Laboratory / StoryBuilder Archive).\n9. StoryBuilder reviews scene grammar and destination placement before narrative canon is declared.
