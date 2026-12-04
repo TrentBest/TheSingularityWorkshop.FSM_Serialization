@@ -114,7 +114,7 @@ Development commit `8281e538b9b3d2653c0e91216dc9ba968feaf542` completed its pack
 - Package CI: [run 47247225550](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47247225550) — Release build succeeded with 0 warnings and 0 errors; 39/39 tests passed; line coverage 100.0%; branch coverage 100.0%. Version 1.0.1 `.nupkg` and `.snupkg` artifacts were built and uploaded. The `publish_nuget` job was skipped. No NuGet publication occurred.
 - Pages: [run 47247225523](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47247225523) — build and deploy jobs both succeeded.
 - CiAi Shadow Observation: [run 47247225513](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47247225513) — succeeded.
-- Sith Policy: [run 47247225519](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47247225519) — failed the exact-two-branches gate. The branch inventory remains eight; no branch was deleted.
+- Sith Policy: [run 47247225519](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47247225519) — failed the exact-two-branches gate. The policy run evaluated the eight-branch inventory present at that commit. A subsequent live inventory now shows four branches: `development`, `master`, `work/experience-container-format-spec`, and `work/experience-container-reader-prototype`.
 
 The Pages Evidence section now points to these current workflow runs and distinguishes successful observation from branch-policy compliance. The benchmark card now links to the companion catalog rather than a missing local `BENCHMARKING.md` page.
 
@@ -126,4 +126,18 @@ However, the companion repository's `master` branch remains the default branch a
 
 The companion repository is itself divergent: its development branch is 79 commits ahead and 58 behind master, and it currently has four branches (`development`, `master`, `docs/benchmarking`, and `work/experience-brotli-benchmarks`). Do not merge that divergence wholesale or edit master merely to make the dispatch pass. The right next step is to reconcile the companion repository's workflow/branch routing under the same two-branch policy, preserving its published-package baseline separately from its .NET 10 development-source lane. Until that is done, do not report current development-source performance numbers.
 
-**Current handoff:** four older branches remain owner-reviewed deletion candidates; preserve both experience-container branches pending format/code review. The companion benchmark dispatch is diagnosed but not yet repaired. No branches were deleted, master was not modified, and no package was published.
+**Current handoff:** the four older branches reviewed earlier are no longer present in the live branch inventory. Only the two experience-container branches remain beyond `development` and `master`; preserve them until the format proposal and reader prototype are reconciled and the Sith policy outcome is deliberately resolved. The companion benchmark dispatch is diagnosed but not yet repaired. No branch was deleted by this work, master was not modified, and no package was published.
+
+
+### Branch inventory correction — 4 December 2026
+
+A fresh GitHub branch listing after the previous ledger update returns exactly four refs:
+
+| Branch | Disposition |
+|---|---|
+| `development` | Required active branch |
+| `master` | Required immutable/release branch |
+| `work/experience-container-format-spec` | Preserve pending format and ownership review |
+| `work/experience-container-reader-prototype` | Preserve pending reconciliation and current-development tests |
+
+The four older branches previously classified as owner deletion candidates are no longer present. The earlier eight-branch Sith Policy result remains valid for the commit and inventory it evaluated, but must not be presented as the current count. The next Sith Policy run will determine whether the present four-branch inventory is still failing, as expected, until the two experience branches are resolved. No branch deletion was performed by this work.
