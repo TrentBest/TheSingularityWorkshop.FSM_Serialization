@@ -4,6 +4,10 @@
 
 [**Open the interactive documentation site ↗**](https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/)
 
+[**Play The Serialization Heist — The Byte Crossing ↗**](https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/serialization-heist.html) · [Runnable .NET proof sample](samples/SerializationHeist)
+
+The browser mission is a pedagogical simulation; the separate console sample and xUnit fixture exercise the actual .NET byte-stream contracts.
+
 
 [![Verify](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/workflows/build.yml/badge.svg)](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/workflows/build.yml)
 [![codecov](https://codecov.io/gh/TrentBest/TheSingularityWorkshop.FSM_Serialization/graph/badge.svg)](https://codecov.io/gh/TrentBest/TheSingularityWorkshop.FSM_Serialization)
