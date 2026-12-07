@@ -1,0 +1,115 @@
+name: Serialization Heist Pages Preview
+
+on:
+  push:
+    branches: [development]
+    paths:
+      - "docs/**"
+      - ".github/workflows/pages-preview.yml"
+      - ".github/workflows/pages-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: serialization-heist-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact development revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Validate Pages entry points, local links, mission controls, and evidence labels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+          import subprocess
+          import tempfile
+
+          root = Path("docs")
+          pages = [root / "index.html", root / "serialization-heist.html"]
+          for page in pages:
+              if not page.is_file() or page.stat().st_size == 0:
+                  raise SystemExit(f"Missing or empty Pages entry point: {page}")
+
+          class PageAudit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.links = []
+                  self.scripts = []
+                  self.in_script = False
+                  self.script_parts = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if "id" in attrs:
+                      if attrs["id"] in self.ids:
+                          raise SystemExit(f"Duplicate id {attrs['id']!r}")
+                      self.ids.add(attrs["id"])
+                  for key in ("href", "src"):
+                      value = attrs.get(key)
+                      if value:
+                          self.links.append(value)
+                  if tag == "script":
+                      self.in_script = True
+                      self.script_parts = []
+              def handle_data(self, data):
+                  if self.in_script:
+                      self.script_parts.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.in_script:
+                      self.scripts.append("".join(self.script_parts))
+                      self.in_script = False
+
+          for page in pages:
+              parser = PageAudit()
+              parser.feed(page.read_text(encoding="utf-8"))
+              for value in parser.links:
+                  if value.startswith(("https://", "http://", "mailto:", "data:", "#", "javascript:")):
+                      continue
+                  target = (page.parent / value.split("#", 1)[0].split("?", 1)[0]).resolve()
+                  if value.split("#", 1)[0].split("?", 1)[0] and not target.is_file():
+                      raise SystemExit(f"{page}: missing local link/asset {value!r}")
+              if page.name == "serialization-heist.html":
+                  required = {
+                      "arrival-cinematic", "cinematic-title", "cinematic-summary",
+                      "skip-arrival", "enter-arrival", "replay-arrival", "begin-recovery"
+                  }
+                  missing = required - parser.ids
+                  if missing:
+                      raise SystemExit("Missing cinematic/mission controls: " + ", ".join(sorted(missing)))
+                  html = page.read_text(encoding="utf-8")
+                  for token in ('aria-modal="true"', "prefers-reduced-motion:reduce", 'event.key==="Tab"'):
+                      if token not in html:
+                          raise SystemExit(f"Mission accessibility contract missing: {token}")
+                  if not parser.scripts:
+                      raise SystemExit("Mission has no executable interaction script.")
+                  for script in parser.scripts:
+                      with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as temp:
+                          temp.write(script)
+                          temp.flush()
+                          subprocess.run(["node", "--check", temp.name], check=True)
+          brief = (root / "SERIALIZATION_HEIST_EXPERIENCE.md").read_text(encoding="utf-8")
+          if "20-second five-beat cinematic" not in brief:
+              raise SystemExit("Experience brief does not describe the implemented arrival sequence.")
+          print("Validated both Pages entry points, local links, cinematic/accessibility controls, and mission JavaScript.")
+          PY
+
+      - name: Upload review artifact (no deployment)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: serialization-heist-pages-preview
+          path: docs/
+          if-no-files-found: error
+          retention-days: 14
