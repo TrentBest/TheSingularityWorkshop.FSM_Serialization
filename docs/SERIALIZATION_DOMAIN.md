@@ -19,6 +19,7 @@
 | Read/write byte boundary | `IBinaryStream` | Reports capabilities, position and length; exposes span-based read/write and flush; is disposable. |
 | In-memory byte storage | `MemoryBinaryStream` | Owns a `.NET MemoryStream`; copies initial bytes and starts at position zero. |
 | Adapt an existing stream | `StreamBinaryStream` | Delegates capabilities and operations to the supplied `.NET Stream`; disposing the adapter disposes that stream. |
+| Complete a fixed-width read | `BinaryStreamExtensions.ReadExactly(IBinaryStream, Span<byte>)` | Repeats short reads until the caller-provided span is full; throws `EndOfStreamException` on premature end and allocates no buffer. It defines no field encoding or format policy. |
 
 ## Format responsibilities owned by the domain
 
@@ -38,7 +39,7 @@ The current tests prove an integer example using little-endian Int32, and verify
 ## Stream behavior and edge conditions
 
 - A read returns the number of bytes actually read; it may be shorter than the requested buffer. Fixed-size parsers must loop until complete or explicitly fail at end-of-stream.
-- End-of-input is represented by a zero-byte read. The package does not currently provide a separate `ReadExactly` helper.
+- End-of-input is represented by a zero-byte read. `BinaryStreamExtensions.ReadExactly` is available when a caller needs a complete fixed-width field; it loops across short reads and throws `EndOfStreamException` if the destination cannot be filled. `IBinaryStream.Read` itself retains ordinary short-read semantics.
 - `CanRead` and `CanWrite` report the underlying stream's capabilities; callers must respect them. Unsupported operations, including position/length on some streams, may throw from the underlying stream.
 - `StreamBinaryStream` delegates rather than buffering, filling short reads, converting byte order, or emulating unsupported capabilities.
 - `MemoryBinaryStream` is seekable in practice because its internal `.NET MemoryStream` is seekable.
@@ -66,7 +67,7 @@ The inventory above is the package's current boundary, not a claim that every se
 | Domain area | Questions that must be answered | Current disposition |
 |---|---|---|
 | Byte-stream contract | What do read counts, empty buffers, position, length, flush, and disposal mean? | Implemented by the two stream adapters; exercise edge cases in unit tests. |
-| Partial I/O | Can one read return fewer bytes than requested without reaching EOF? | Contract permits short reads; each fixed-size parser must loop or deliberately reject the input. The quick-start example demonstrates the loop. |
+| Partial I/O | Can one read return fewer bytes than requested without reaching EOF? | Contract permits short reads; `BinaryStreamExtensions.ReadExactly` supplies the reusable fill-or-throw loop for fixed-size fields. The format owner still decides when a field is required and how truncation is handled. |
 | Format definition | Field order, numeric width, signedness, byte order, text encoding, framing, and lengths? | Owned by the domain type/protocol; no universal format is imposed here. |
 | Round-trip semantics | Which semantic fields must survive Pack → bytes → Unpack? Which runtime-only values must not? | Example integer round trip exists; real FSM snapshot contracts remain to be defined by a consuming domain. |
 | Determinism/canonicalization | Do equivalent values produce identical bytes? How are unordered collections sorted? | Not guaranteed by the primitive; format-specific invariant and tests required. |
