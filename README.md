@@ -135,7 +135,7 @@ Start with the page that matches the question:
 - [Byte operations](docs/BYTE_OPERATIONS.md) — visual walkthrough of packing and unpacking.
 - [Theory](docs/THEORY.md) — representation versus meaning, storage, transport, determinism, and compatibility.
 - [UML index](docs/UML/README.md) — class diagrams, neighborhoods, sequences, use cases, architecture, and data models.
-- [Benchmarking](https://github.com/TrentBest/FSM_Serialization_Benchmarks) — companion evidence harness, stable benchmark catalog, and raw BenchmarkDotNet results. Current development-source timings remain blocked by a .NET 8/.NET 10 target mismatch.
+- [Benchmarking](https://github.com/TrentBest/FSM_Serialization_Benchmarks) — companion evidence harness, stable benchmark catalog, and raw BenchmarkDotNet results. The previous dispatch used the default-branch .NET 8 workflow against the .NET 10 source and produced no timings; the source observer now dispatches the companion's .NET 10 workflow explicitly on `development`, with fresh measurements pending.
 - [Gallery](Gallery.md) — visual resources and evidence links.
 - [1.0.1 candidate notes](docs/RELEASE_NOTES_1.0.1.md) — proposed patch scope; not a publication announcement.
 
