@@ -111,7 +111,7 @@ The latest verified package-code checkpoint, `f65648dc597115ebdcbd262c6c23b5f474
 - Package creation and test/coverage artifact uploads succeeded.
 - The `publish_nuget` job was skipped; no package was published.
 
-This is evidence for the primitive package and its executable example. Subsequent development commits update documentation, the Pages presentation/preview workflow, and the exact-ref benchmark dispatch workflow; they do not change the C# library or test code, and those follow-up commits still await fresh workflow/preview evidence. This is not proof that every domain-format, compatibility, security, or integration question in the matrix above has been implemented. See [the test matrix and domain roadmap](TEST_MATRIX.md) for the staged plan.
+This is evidence for the primitive package and its executable example. Subsequent development commits update documentation, the Pages presentation/preview workflow, and the exact-ref benchmark dispatch workflow; they do not change the C# library or test code. The refreshed Pages artifact passed [preview run 47942745370](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47942745370). Follow-up package CI and CiAi observation are queued on the latest workflow/documentation head; no newer package-code result is claimed. This is not proof that every domain-format, compatibility, security, or integration question in the matrix above has been implemented. See [the test matrix and domain roadmap](TEST_MATRIX.md) for the staged plan.
 
 
 ---
