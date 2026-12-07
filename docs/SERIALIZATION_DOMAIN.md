@@ -103,7 +103,7 @@ See the [domain completeness review](DOMAIN_COMPLETENESS.md) for a cross-cutting
 
 ## Current verification evidence
 
-The exact current development head, `f65648dc597115ebdcbd262c6c23b5f4747eb51e`, passed [Package CI run 47737174630](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47737174630) on 7 December 2026:
+The latest verified package-code checkpoint, `f65648dc597115ebdcbd262c6c23b5f4747eb51e`, passed [Package CI run 47737174630](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47737174630) on 7 December 2026:
 
 - Release build succeeded.
 - **41/41 tests passed**, including the executable Serialization Heist proof.
@@ -111,7 +111,7 @@ The exact current development head, `f65648dc597115ebdcbd262c6c23b5f4747eb51e`, 
 - Package creation and test/coverage artifact uploads succeeded.
 - The `publish_nuget` job was skipped; no package was published.
 
-This is evidence for the current primitive package and its executable example. It is not proof that every domain-format, compatibility, security, or integration question in the matrix above has been implemented. See [the test matrix and domain roadmap](TEST_MATRIX.md) for the staged plan.
+This is evidence for the primitive package and its executable example. Subsequent development commits update documentation and the Pages presentation/preview workflow only; they do not change the C# library or test code, and those presentation-only commits still await a fresh workflow/preview artifact. This is not proof that every domain-format, compatibility, security, or integration question in the matrix above has been implemented. See [the test matrix and domain roadmap](TEST_MATRIX.md) for the staged plan.
 
 
 ---
