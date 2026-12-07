@@ -23,6 +23,7 @@ The implementation currently contains three contracts and two stream adapters:
 - `IBinaryStream` — expose read/write, position, length, flush, capabilities, and disposal.
 - `MemoryBinaryStream` — mutable in-memory stream with copied initial data.
 - `StreamBinaryStream` — adapter that delegates to and disposes a supplied .NET `Stream`.
+- `BinaryStreamExtensions.ReadExactly` — reusable fill-or-throw helper for fixed-width reads across short reads; throws `EndOfStreamException` on premature EOF and allocates no buffer.
 
 The primitive package should stay small. It should not acquire a generic schema engine, object-graph reflection, persistence policy, FSM runtime knowledge, or transport policy merely to make this matrix look complete.
 
@@ -30,7 +31,7 @@ The primitive package should stay small. It should not acquire a generic schema 
 
 | Layer | What it proves | Owner | Acceptance evidence |
 |---|---|---|---|
-| L0 — Stream contract | Byte fidelity, position, length, capability delegation, empty buffers, short reads, flush, disposal, exceptions | FSM_Serialization | Unit tests and Cobertura |
+| L0 — Stream contract | Byte fidelity, position, length, capability delegation, empty buffers, short reads, exact-read fill-or-throw behavior, flush, disposal, exceptions | FSM_Serialization | Unit tests and Cobertura |
 | L1 — Concrete format | Golden byte layout, endianness, lengths, strings, optional fields, malformed data, truncation, trailing bytes | Format/domain owner | Golden fixtures plus round-trip and negative tests |
 | L2 — FSM semantic snapshot | Which FSM data survives; which handles, caches, delegates, live resources, and runtime-only state are omitted or reconstructed | FSM_API/FSM_COS consumer with format owner | Semantic equality assertions and explicit exclusions |
 | L3 — Compatibility | Read old fixtures with new code; define new-reader/old-writer and old-reader/new-writer policy | Versioned format owner | Versioned fixture corpus and compatibility matrix |
