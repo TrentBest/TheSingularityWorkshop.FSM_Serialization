@@ -1,15 +1,13 @@
 name: Deploy FSM Serialization Pages
 
 on:
-  push:
-    branches:
-      - development
-    paths:
-      - "docs/**"
-      - "Gallery.md"
-      - "README.md"
-      - ".github/workflows/pages-deploy.yml"
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy the validated development Pages artifact"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -73,6 +71,7 @@ jobs:
           path: docs
 
   deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == true && github.ref == 'refs/heads/development' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
