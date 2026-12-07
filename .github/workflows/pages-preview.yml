@@ -87,7 +87,7 @@ jobs:
                   if missing:
                       raise SystemExit("Missing cinematic/mission controls: " + ", ".join(sorted(missing)))
                   html = page.read_text(encoding="utf-8")
-                  for token in ('aria-modal="true"', "prefers-reduced-motion:reduce", 'event.key==="Tab"'):
+                  for token in ('aria-modal="true"', "prefers-reduced-motion:reduce", 'event.key==="Tab"', "missionShell.inert=true", "missionShell.inert=false"):
                       if token not in html:
                           raise SystemExit(f"Mission accessibility contract missing: {token}")
                   if not parser.scripts:
