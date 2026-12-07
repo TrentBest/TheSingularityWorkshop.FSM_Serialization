@@ -32,7 +32,7 @@ jobs:
             --header "Content-Type: application/json" \
             --data "$payload")"
           if [[ "$status" != "204" ]]; then
-            echo "::error::Exact-ref benchmark workflow dispatch failed with HTTP $status."
+            echo "::error::Exact-ref dispatch failed with HTTP $status. BENCHMARKS_DISPATCH_TOKEN must grant Actions: write; repository_dispatch is not a safe fallback because it runs the default-branch workflow."
             cat dispatch-response.json
             exit 1
           fi
