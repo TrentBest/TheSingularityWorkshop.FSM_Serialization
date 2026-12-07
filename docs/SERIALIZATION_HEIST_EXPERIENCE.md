@@ -37,7 +37,7 @@ This browser mission remains a **pedagogical simulation** of the package's docum
 ## Game mechanics
 
 - Arrival begins with a silent, approximately 20-second five-beat cinematic: signal loss, runtime identity boundary, semantic selection, explicit byte contract, and recovery. The visitor can skip immediately, replay it from the mission header, or use the reduced-motion presentation that shows all five beats without animation.
-- The arrival dialog keeps keyboard focus within its controls, supports Escape to skip, restores focus to the mission entry/replay control, and has no audio dependency.
+- The arrival dialog keeps keyboard focus within its controls, makes the mission surface inert while open, supports Escape to skip, restores focus to the mission entry/replay control, and has no audio dependency.
 - Each scene unlocks after a meaningful decision or inspection.
 - Score rewards correct semantic selection, explicit layout, rejection of truncated data, and understanding of round-trip identity.
 - Replay lets visitors change byte order or deliberately damage the transfer.
