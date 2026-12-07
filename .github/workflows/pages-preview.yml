@@ -7,8 +7,6 @@ on:
       - "docs/**"
       - ".github/workflows/pages-preview.yml"
       - ".github/workflows/pages-deploy.yml"
-  workflow_dispatch:
-
 permissions:
   contents: read
 
@@ -33,7 +31,6 @@ jobs:
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
-          import re
           import subprocess
           import tempfile
 
