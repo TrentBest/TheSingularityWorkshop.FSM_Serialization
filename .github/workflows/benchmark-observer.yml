@@ -40,4 +40,5 @@ jobs:
 
       - name: Explain missing cross-repository token
         if: ${{ env.BENCHMARKS_DISPATCH_TOKEN == '' }}
-        run: echo "Set BENCHMARKS_DISPATCH_TOKEN to a token with Actions: write access on TrentBest/FSM_Serialization_Benchmarks."
+        run: |
+          echo "Set BENCHMARKS_DISPATCH_TOKEN to a token with Actions: write access on TrentBest/FSM_Serialization_Benchmarks."
