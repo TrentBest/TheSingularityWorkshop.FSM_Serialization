@@ -103,9 +103,15 @@ See the [domain completeness review](DOMAIN_COMPLETENESS.md) for a cross-cutting
 
 ## Current verification evidence
 
-The last inspected baseline artifact, from commit `bda04a33acac3717f326a82ddb31596ae5bfc908` in [CI run 40163849434](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/40163849434), reports **17 tests passed, 0 failed**, with 100% line coverage (31/31 lines) and 100% branch coverage (4/4 branches) for the then-current assembly. That is full executable coverage of the small baseline, not exhaustive proof of the domain matrix above.
+The exact current development head, `f65648dc597115ebdcbd262c6c23b5f4747eb51e`, passed [Package CI run 47737174630](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47737174630) on 7 December 2026:
 
-The current development branch now includes those stream-edge tests plus a little-endian golden-byte fixture, Int32 boundary round trips, rejection of every truncated prefix of the example field, and a quick-start implementation that loops across partial reads. CI now enforces minimum 90% line coverage and 85% branch coverage. A fresh successful run is still required before reporting the expanded suite's count or coverage as verified. See [the test matrix and domain roadmap](TEST_MATRIX.md) for the staged plan.
+- Release build succeeded.
+- **41/41 tests passed**, including the executable Serialization Heist proof.
+- Line coverage and branch coverage both measured **100%**, exceeding the enforced 90% / 85% minimums.
+- Package creation and test/coverage artifact uploads succeeded.
+- The `publish_nuget` job was skipped; no package was published.
+
+This is evidence for the current primitive package and its executable example. It is not proof that every domain-format, compatibility, security, or integration question in the matrix above has been implemented. See [the test matrix and domain roadmap](TEST_MATRIX.md) for the staged plan.
 
 
 ---
