@@ -97,6 +97,20 @@ Vary payload size and FSM shape. Include typical and stress-sized cases, and rep
 
 The decision output should distinguish: end-to-end FSM_COS improvement, serializer overhead, copying cost, allocation cost, and any snapshot-consistency cost. These are related but not interchangeable measurements.
 
+## Current verification evidence
+
+The current `development` workflow/documentation head is `4c66c946845635752702bfdf5b4b40c4d69d2b34`. Exact-head [Package CI #47943421551](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47943421551), [Pages Preview #47943421450](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47943421450), and [CiAi Shadow Observation #47943421362](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47943421362) succeeded. The NuGet publication job was skipped. The preview is an uploaded validation artifact, not a public deployment or browser-automation result.
+
+The latest package-code checkpoint remains `f65648dc597115ebdcbd262c6c23b5f4747eb51e`: [Package CI #47737174630](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47737174630) recorded a Release build, **41/41 passing tests**, 100% line and branch coverage, package creation, and test/coverage artifact uploads. Changes after that checkpoint update documentation, Pages presentation/validation, and the benchmark observer workflow; they do not change the C# library or test code.
+
+Governance and further evidence remain separate:
+- [Sith Policy #47943421442](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47943421442) failed because four branches exist rather than the required two. Branch cleanup remains owner-controlled.
+- [Benchmark observer #47943326858](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47943326858) failed before dispatch because the existing cross-repository token lacks Actions:write. No new timed benchmark result exists.
+- The latest public Pages deployment remains [#47736954936](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47736954936). No new deployment was triggered.
+- The `.experience` specification and reader/writer implementation remain separate draft PRs, not part of the package-code checkpoint or public API.
+
+This evidence establishes the primitive package and its executable example, not universal FSM formats, compatibility, cryptographic authenticity, or complete consumer integration.
+
 ## Completion gates
 
 - [ ] L0: current primitive tests pass and CI enforces a minimum line/branch coverage threshold.
