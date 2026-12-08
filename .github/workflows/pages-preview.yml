@@ -7,6 +7,12 @@ on:
       - "docs/**"
       - ".github/workflows/pages-preview.yml"
       - ".github/workflows/pages-deploy.yml"
+  pull_request:
+    branches: [development]
+    paths:
+      - "docs/**"
+      - ".github/workflows/pages-preview.yml"
+      - ".github/workflows/pages-deploy.yml"
 permissions:
   contents: read
 
@@ -35,7 +41,7 @@ jobs:
           import tempfile
 
           root = Path("docs")
-          pages = [root / "index.html", root / "serialization-heist.html"]
+          pages = [root / "index.html", root / "serialization-heist.html", root / "serialization-heist-fps.html"]
           for page in pages:
               if not page.is_file() or page.stat().st_size == 0:
                   raise SystemExit(f"Missing or empty Pages entry point: {page}")
@@ -78,6 +84,22 @@ jobs:
                   target = (page.parent / value.split("#", 1)[0].split("?", 1)[0]).resolve()
                   if value.split("#", 1)[0].split("?", 1)[0] and not target.is_file():
                       raise SystemExit(f"{page}: missing local link/asset {value!r}")
+              if page.name == "serialization-heist-fps.html":
+                  required = {"world", "overlay", "start", "debrief", "again", "prompt"}
+                  missing = required - parser.ids
+                  if missing:
+                      raise SystemExit("Missing FPS mission controls: " + ", ".join(sorted(missing)))
+                  html = page.read_text(encoding="utf-8")
+                  for token in ("requestPointerLock", "pointerlockchange", "KeyW", "KeyE", "prefers-reduced-motion:reduce"):
+                      if token not in html:
+                          raise SystemExit(f"FPS interaction/accessibility contract missing: {token}")
+                  if not parser.scripts:
+                      raise SystemExit("FPS mission has no executable interaction script.")
+                  for script in parser.scripts:
+                      with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as temp:
+                          temp.write(script)
+                          temp.flush()
+                          subprocess.run(["node", "--check", temp.name], check=True)
               if page.name == "serialization-heist.html":
                   required = {
                       "arrival-cinematic", "cinematic-title", "cinematic-summary",
@@ -100,7 +122,7 @@ jobs:
           brief = (root / "SERIALIZATION_HEIST_EXPERIENCE.md").read_text(encoding="utf-8")
           if "20-second five-beat cinematic" not in brief:
               raise SystemExit("Experience brief does not describe the implemented arrival sequence.")
-          print("Validated both Pages entry points, local links, cinematic/accessibility controls, and mission JavaScript.")
+          print("Validated all Pages entry points, local links, original cinematic/accessibility controls, FPS mission controls, and JavaScript syntax.")
           PY
 
       - name: Upload review artifact (no deployment)
