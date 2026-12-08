@@ -24,10 +24,10 @@ public class MemoryBinaryStream : IBinaryStream
     }
 
     /// <inheritdoc />
-    public bool CanRead => true;
+    public bool CanRead => _stream.CanRead;
 
     /// <inheritdoc />
-    public bool CanWrite => true;
+    public bool CanWrite => _stream.CanWrite;
 
     /// <inheritdoc />
     public long Position
