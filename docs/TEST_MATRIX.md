@@ -114,7 +114,7 @@ This evidence establishes the primitive package and its executable example, not 
 
 ## Completion gates
 
-- [ ] L0: current primitive tests pass and CI enforces a minimum line/branch coverage threshold.
+- [x] L0: current primitive tests pass and CI enforces a minimum line/branch coverage threshold.
 - [ ] L1: a real consuming format has a written byte-layout specification and golden fixtures.
 - [ ] L2: FSM definition versus runtime snapshot scope is explicitly chosen.
 - [ ] L3: format versioning and compatibility policy are documented before durable bytes ship.
