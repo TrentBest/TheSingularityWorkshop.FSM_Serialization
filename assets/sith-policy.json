@@ -13,7 +13,7 @@
   ],
   "branch_count": 4,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-07T15:11:57Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47851028173",
-  "triggering_commit": "a0ad7b9a4986da1478c61aa2bd53fdbd1e54c6f0"
+  "evaluated_at": "2026-12-08T15:28:08Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/48093894460",
+  "triggering_commit": "a25a353ad8a7845c8780d77d281fa37b053e2d8f"
 }
