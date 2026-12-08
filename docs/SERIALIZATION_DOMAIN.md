@@ -103,15 +103,16 @@ See the [domain completeness review](DOMAIN_COMPLETENESS.md) for a cross-cutting
 
 ## Current verification evidence
 
-The current `development` workflow/documentation head is `4c66c946845635752702bfdf5b4b40c4d69d2b34`. Exact-head [Package CI #47943421551](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47943421551), [Pages Preview #47943421450](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47943421450), and [CiAi Shadow Observation #47943421362](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47943421362) succeeded. The NuGet publication job was skipped. The preview is an uploaded validation artifact, not a public deployment or browser-automation result.
+The current `development` code head is `2f32147f3be66395fc3aac23fa37981eff036ba4`. Exact-head [Package CI #47986572119](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47986572119) passed the Release build, test suite, executable Serialization Heist proof, coverage-threshold enforcement, Codecov upload, package creation, and artifact uploads. NuGet publication was skipped.
 
-The latest package-code checkpoint remains `f65648dc597115ebdcbd262c6c23b5f4747eb51e`: [Package CI #47737174630](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47737174630) recorded a Release build, **41/41 passing tests**, 100% line and branch coverage, package creation, and test/coverage artifact uploads. Changes after that checkpoint update documentation, Pages presentation/validation, and the benchmark observer workflow; they do not change the C# library or test code. The newer exact-head Package CI confirms that the current workflow/documentation head still verifies successfully.
+The previous package-code checkpoint `f65648dc597115ebdcbd262c6c23b5f4747eb51e` recorded **41/41 passing tests** and 100% line and branch coverage. The current follow-up fixes `MemoryBinaryStream` so its read/write capability flags delegate to the underlying `.NET MemoryStream`, including after disposal; the complete exact-head workflow passed after this correction.
 
 The remaining governance/evidence states are distinct:
-- [Sith Policy #47943421442](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47943421442) failed because four branches exist rather than the required two. Branch cleanup remains owner-controlled.
-- [Benchmark observer #47943326858](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47943326858) failed before dispatch because the existing cross-repository token lacks Actions:write. No new timed benchmark result exists.
-- The latest public Pages deployment remains [#47736954936](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47736954936). No new deployment was triggered.
-- The `.experience` specification and reader/writer implementation remain separate draft PRs, not part of the package-code checkpoint or public API.
+- Exact-head [CiAi Shadow Observation #47986572147](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47986572147) succeeded.
+- [Sith Policy #47986572330](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47986572330) failed because four branches exist rather than the required two. Branch cleanup remains owner-controlled.
+- [Benchmark observer #47986572121](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47986572121) failed before dispatch because the existing cross-repository token lacks Actions:write. No new timed benchmark result exists.
+- The latest public Pages deployment remains [#47736954936](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47736954936). The latest successful artifact-only preview remains [#47978952319](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47978952319); it is not a public deployment or browser-automation result.
+- The `.experience` specification and reader/writer implementation remain separate draft PRs, not part of the primitive package API.
 
 This evidence establishes the primitive package and its executable example, not universal FSM formats, compatibility, cryptographic authenticity, or complete consumer integration. See [the test matrix and domain roadmap](TEST_MATRIX.md) for the staged plan.
 
