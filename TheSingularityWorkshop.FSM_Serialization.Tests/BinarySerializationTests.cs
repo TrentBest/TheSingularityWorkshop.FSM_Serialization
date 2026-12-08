@@ -294,6 +294,8 @@ public sealed class BinarySerializationTests
         var stream = new MemoryBinaryStream();
         stream.Dispose();
 
+        Assert.False(stream.CanRead);
+        Assert.False(stream.CanWrite);
         Assert.Throws<ObjectDisposedException>(() => _ = stream.Length);
         Assert.Throws<ObjectDisposedException>(() => stream.Read(new byte[1]));
     }
