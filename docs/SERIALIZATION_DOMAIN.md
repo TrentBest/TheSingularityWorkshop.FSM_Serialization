@@ -60,6 +60,14 @@ These are intentionally not implied by the current API:
 
 Those concerns may be implemented by a higher layer or a future separately designed component if a concrete use case justifies it. They should not be inferred from the small byte contracts.
 
+## Adjacent semantic-interaction boundary: FSM_UserIO
+
+A consuming application may receive an interaction before it decides to create or serialize domain state. The heist sample demonstrates this adjacent boundary with the published `TheSingularityWorkshop.FSM_UserIO` package and its real `SemanticIntent` type.
+
+The source-specific adapter translates observations (for this sample, browser-style key codes and a selected interaction target) into application-owned names such as `heist.move.forward` and `heist.vault.recover-ledger`. FSM_UserIO carries those names without assigning device semantics, authorization, or execution authority. The host remains responsible for interpretation, validation, policy, and action.
+
+This is deliberately a **consumer-layer composition**, not a dependency of FSM_Serialization on FSM_UserIO. The sample then packs a separate domain-owned `RecoveryRecord` through FSM_Serialization. The semantic intent is not silently included in that record, and this interaction example is not evidence of a production FSM definition or runtime-snapshot format.
+
 ## Domain coverage matrix
 
 The inventory above is the package's current boundary, not a claim that every serialization feature should be implemented here. The wider FSM serialization domain should be explored explicitly and assigned to the correct architectural owner.
@@ -80,6 +88,7 @@ The inventory above is the package's current boundary, not a claim that every se
 | Concurrency | May one stream be read/written concurrently? Is snapshot capture consistent with a running FSM? | No thread-safety or snapshot synchronization guarantee is provided. Higher-level coordination is required. |
 | Storage and transport | File, blob, database, network, compression, encryption, checksums, signatures? | Explicit non-goals here; separate layers may compose these concerns around the byte boundary. |
 | Performance | Where are time, allocation, copying, and buffer growth spent at representative FSM sizes? | Separate BenchmarkDotNet evidence exists for stream primitives; FSM workload comparisons must be reproducible and tied to exact workload/commit. |
+| Semantic interaction handoff | How does a surface observation become an application-owned interaction before domain work begins? | Demonstrated in the heist consumer sample with the real FSM_UserIO `SemanticIntent` type. This is a separate package boundary, not part of FSM_Serialization and not permission to execute. |
 | Compatibility/interoperability | Can other runtimes/languages read the format? Are golden byte fixtures stable? | No cross-language wire-format guarantee yet; add golden fixtures when a concrete format is selected. |
 | Property/fuzz testing | Do generated valid values round-trip? Do arbitrary malformed byte sequences fail safely and within resource limits? | Not yet established as a systematic suite; high-priority follow-up for concrete parsers. |
 
@@ -100,6 +109,10 @@ Coverage is a diagnostic, not a completeness score. A small primitive can reach 
 ## Domain completeness assessment
 
 See the [domain completeness review](DOMAIN_COMPLETENESS.md) for a cross-cutting assessment of implemented responsibilities, consumer-level gaps, and recommended work order. The inventory below remains the source-backed description of current package behavior; the review distinguishes that behavior from capabilities that still require a real format owner.
+
+## Consumer integration evidence — PR #14
+
+The heist consumer sample references the published FSM_UserIO `0.1.0-alpha.1` package, maps source observations to semantic intents, and then separately demonstrates the serialization byte boundary. Package CI #307 and #308 passed the executable integration proof, Release build, xUnit suite, 100% line and branch coverage gates, package creation, and artifact uploads. NuGet publication was skipped. Pages Preview #31, #32, and #33 passed and uploaded artifact-only previews; none deployed Pages. These are review-branch consumer/presentation checks and do not establish a production FSM blueprint, snapshot, or manifest format.
 
 ## Current verification evidence
 
