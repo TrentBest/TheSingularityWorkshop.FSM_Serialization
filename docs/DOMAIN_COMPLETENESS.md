@@ -18,6 +18,8 @@ That proves the mechanics of the boundary, including reusable exact reads, not t
 
 The right target is **complete responsibility coverage across the owning layers**, not maximal API surface inside FSM_Serialization.
 
+A new review-branch consumer proof now composes the actual FSM_UserIO `SemanticIntent` carrier with FSM_Serialization at the application boundary. It demonstrates how an observation becomes an intent before a separate domain-owned record is packed. This is valuable integration evidence, but it does not close the still-missing production FSM definition/blueprint, manifest, or runtime-snapshot formats.
+
 ## Domain map
 
 | Domain responsibility | Current coverage | Assessment |
@@ -29,6 +31,7 @@ The right target is **complete responsibility coverage across the owning layers*
 | In-memory stream | `MemoryBinaryStream` | Implemented; initial data is copied and the position starts at zero. |
 | .NET stream adapter | `StreamBinaryStream` | Implemented; delegates operations and owns/disposes the wrapped stream. |
 | Short reads and truncated fixed-width fields | `BinaryStreamExtensions.ReadExactly` plus contract tests | Implemented as a reusable loop that fills a caller-provided span across short reads and throws `EndOfStreamException` on premature end. It allocates no buffer and defines no field encoding. |
+| Semantic interaction handoff | Heist consumer sample + FSM_UserIO `SemanticIntent` | Demonstrated at the consumer layer: a surface adapter maps observations to application-owned intent names. UserIO carries intent; host policy/authorization/execution remain external. This is not a serialization-library dependency. |
 | Primitive encodings beyond the example | Domain-owned code only | Not supplied as reusable codecs. Endianness, signedness, varints, strings, and length prefixes must be implemented and tested by each format owner. |
 | Structured collection and graph representation | No production codec evidenced | Missing consumer-level implementation/evidence: ordering, references, cycles where allowed, sparse IDs, forward references, and canonical output. |
 | FSM definition / blueprint format | No production codec evidenced | Missing. Define the semantic scope and byte contract in the owning FSM domain before implementing it. |
@@ -41,6 +44,12 @@ The right target is **complete responsibility coverage across the owning layers*
 | Ownership and lifetime | Partially specified | The .NET adapter disposes its wrapped stream. Callers need explicit lifetime guidance; stream capability exceptions remain delegated. |
 | Cross-version compatibility | No format fixtures evidenced | Missing. Need historical golden payloads and old-reader/new-reader policy for any format that will persist or travel between versions. |
 | Benchmark domain realism | Primitive microbenchmarks and stream baselines | Incomplete. Primitive performance is useful but does not predict FSM graph or manifest encode/decode cost. |
+
+## Consumer integration evidence — FSM_UserIO + FSM_Serialization
+
+The heist sample references the published `TheSingularityWorkshop.FSM_UserIO` `0.1.0-alpha.1` package and constructs actual `SemanticIntent` values from a source-observation adapter. It then separately packs and unpacks a domain-owned recovery record using FSM_Serialization. The intent is not embedded in the serialized record, and neither package is presented as owning host policy or execution.
+
+Package CI #307 and #308 passed the Release build, xUnit suite, executable integration sample, 100% line/branch coverage gates, package creation, and artifact uploads; NuGet publication was skipped. Pages Preview #31, #32, and #33 passed and uploaded review artifacts; no public deployment occurred. These results demonstrate the interaction-to-byte-boundary handoff, not a production FSM format.
 
 ## What is actually missing?
 
