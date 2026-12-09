@@ -85,12 +85,12 @@ jobs:
                   if value.split("#", 1)[0].split("?", 1)[0] and not target.is_file():
                       raise SystemExit(f"{page}: missing local link/asset {value!r}")
               if page.name == "serialization-heist-fps.html":
-                  required = {"world", "overlay", "start", "debrief", "again", "prompt", "intent"}
+                  required = {"world", "overlay", "start", "arrival", "debrief", "again", "prompt", "intent"}
                   missing = required - parser.ids
                   if missing:
                       raise SystemExit("Missing FPS mission controls: " + ", ".join(sorted(missing)))
                   html = page.read_text(encoding="utf-8")
-                  for token in ("requestPointerLock", "pointerlockchange", "KeyW", "KeyE", "heist.move.forward", "heist.crew.briefing", "heist.security.disable-loop", "heist.vault.recover-ledger", "heist.look.pointer", "BROWSER ADAPTER", "prefers-reduced-motion:reduce"):
+                  for token in ("requestPointerLock", "pointerlockchange", "KeyW", "KeyE", "heist.move.forward", "heist.crew.briefing", "heist.security.disable-loop", "heist.vault.recover-ledger", "heist.look.pointer", "BROWSER ADAPTER", "ELEVATOR DESCENT", "shaftDrop", "setTimeout", "prefers-reduced-motion:reduce"):
                       if token not in html:
                           raise SystemExit(f"FPS interaction/accessibility contract missing: {token}")
                   if not parser.scripts:
