@@ -91,9 +91,9 @@ The mission should become a destination in the Workshop's systems wing and conne
 
 ## First-person caper direction — The Quiet Byte
 
-The next presentation layer is **The Quiet Byte**, a first-person infiltration caper. It borrows the ensemble rhythm of a coordinated heist: the Fixer manages comms and timing, the Ghost creates a security blind spot, and the Architect knows the byte grammar. The visitor physically moves through the facility, interacts with each crew objective, and recovers the semantic ledger.
+The next presentation layer is **The Quiet Byte**, a first-person infiltration caper. It borrows the ensemble rhythm of a coordinated heist: the Fixer manages comms and timing, the Ghost creates a security blind spot, and the Architect knows the byte grammar. The visitor begins with a cinematic elevator descent into Level 08, physically moves through the facility, interacts with each crew objective, and recovers the semantic ledger.
 
-The FPS route is an illustrative browser scene with a ray-cast environment, keyboard movement, mouse look, proximity prompts, crew dialogue, semantic-intent labels, and a mission debrief. It is not a live .NET package execution, a production 3D engine, or a GPU Renderer backend. Its architectural inspiration is explicit:
+The FPS route is an illustrative browser scene with a ray-cast environment, animated elevator descent, keyboard movement, mouse look, proximity prompts, crew dialogue, semantic-intent labels, and a mission debrief. It is not a live .NET package execution, a production 3D engine, or a GPU Renderer backend. Its architectural inspiration is explicit:
 - **Visualize:** authored environment composition and meaningful scene elements, without claiming production volumetric effects.
 - **Renderer:** observer-relative representation and staged detail/reveal, without claiming a concrete graphics API or GPU execution path.
 - **Dungeon / SingularityCity:** first-person spatial orientation, environmental storytelling, and a sense of entering a place rather than navigating a document.
@@ -101,7 +101,7 @@ The FPS route is an illustrative browser scene with a ray-cast environment, keyb
 The original browser mission remains available as a detailed mechanics fallback. The FPS debrief links the visitor back to the package-backed .NET evidence. The story wrapper and shared campaign continuity remain StoryBuilder's responsibility; FSM_Serialization owns the technical truth of the byte boundary.
 
 Acceptance for this presentation:
-1. The visitor can enter, move, turn, and interact using keyboard controls; mouse look is optional and pointer lock can be released.
+1. The visitor sees the elevator descent, then can move, turn, and interact using keyboard controls; mouse look is optional and pointer lock can be released.
 2. Crew dialogue advances only when the corresponding mission objective is completed.
 3. The scene does not claim the browser simulation is executing the .NET package.
 4. The debrief distinguishes the educational scene from the package-backed test proof.
