@@ -4,7 +4,7 @@
 
 [**Open the interactive documentation site ↗**](https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/)
 
-[**Review The Quiet Byte — First-Person Heist draft ↗**](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/blob/work/serialization-fps-heist/docs/serialization-heist-fps.html) · [Original byte-crossing mission](https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/serialization-heist.html) · [Runnable FSM_UserIO + Serialization .NET proof](samples/SerializationHeist)
+[**Review The Quiet Byte — First-Person Heist draft ↗**](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/pull/14) · [Original byte-crossing mission](https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/serialization-heist.html) · [Runnable FSM_UserIO + Serialization .NET proof](samples/SerializationHeist)
 
 The browser mission is a pedagogical simulation with a surface adapter that labels observations as semantic intents. The separate console sample uses the actual FSM_UserIO `SemanticIntent` type and FSM_Serialization byte-stream contracts; the xUnit fixture independently exercises the serialization implementation.
 
