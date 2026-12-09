@@ -20,10 +20,10 @@
 </head>
 <body>
 <canvas id="world" aria-label="First-person 3D-style mission environment"></canvas><div class="vignette"></div><div class="crosshair"></div><div id="prompt" role="status"></div>
-<div class="hud" aria-hidden="true">
+<div class="hud">
  <div class="topline"><div class="brand">TSW // GHOST CREW · OPERATION 08</div><div class="objective"><small id="phase">PHASE 00 · THE APPROACH</small><strong id="objective">Get inside. Leave no trace.</strong></div></div>
  <div class="crew"><small id="speaker">COMMS · THE FIXER</small><p id="radio">“You are on the floor. We are in your ear. No heroics—just clean work.”</p></div>
- <div class="bottomline"><div class="controls"><b>W A S D</b> move · <b>← →</b> turn · <b>mouse</b> look · <b>E</b> interact · <b>ESC</b> release cursor</div><div class="intent" id="intent" aria-live="polite">FSM_UserIO · awaiting semantic interaction</div><div class="caption" id="status">CREW LINK · SECURE</div></div>
+ <div class="bottomline"><div class="controls"><b>W A S D</b> move · <b>← →</b> turn · <b>mouse</b> look · <b>E</b> interact · <b>ESC</b> release cursor</div><div class="intent" id="intent" aria-live="polite">BROWSER ADAPTER · awaiting semantic interaction</div><div class="caption" id="status">CREW LINK · SECURE</div></div>
 </div>
 <div id="overlay" role="dialog" aria-modal="true" aria-labelledby="title">
  <div class="brief"><div class="kicker">A WORKSHOP ORIGINAL · FIRST-PERSON CAPER</div><h1 id="title">THE QUIET<br><em>BYTE.</em></h1>
@@ -64,7 +64,7 @@ let player={x:1.5,y:1.5,a:0.12},keys={},running=false,last=0,near=null,done=0,lo
 const tile=(x,y)=>{const r=Math.floor(y),c=Math.floor(x);return !map[r]||map[r][c]!=="0"};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const keyIntents={KeyW:"heist.move.forward",KeyA:"heist.move.left",KeyS:"heist.move.backward",KeyD:"heist.move.right",ArrowLeft:"heist.look.left",ArrowRight:"heist.look.right"};
-function emitIntent(name){intent.textContent="FSM_UserIO INTENT · "+name}
+function emitIntent(name){intent.textContent="BROWSER ADAPTER · SEMANTIC INTENT · "+name}
 function resize(){const d=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.floor(innerWidth*d);canvas.height=Math.floor(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
 function move(dx,dy){const nx=player.x+dx,ny=player.y+dy;if(!tile(nx,player.y))player.x=nx;if(!tile(player.x,ny))player.y=ny}
@@ -87,7 +87,7 @@ document.getElementById('start').addEventListener('click',start);
 document.getElementById('again').addEventListener('click',()=>{player={x:1.5,y:1.5,a:.12};crew.forEach(c=>c.done=false);done=0;phase.textContent='PHASE 00 · THE APPROACH';objective.textContent='Get inside. Leave no trace.';speaker.textContent='COMMS · THE FIXER';radio.textContent='“You are on the floor. We are in your ear. No heroics—just clean work.”';status.textContent='CREW LINK · SECURE';debrief.classList.remove('show');start()});
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(keyIntents[e.code])emitIntent(keyIntents[e.code]);if(e.code==='KeyE')interact();if(e.code.startsWith('Arrow'))e.preventDefault()});
 document.addEventListener('keyup',e=>keys[e.code]=false);
-document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&running)player.a+=e.movementX*.0025});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&running){player.a+=e.movementX*.0025;if(Math.abs(e.movementX)>1)emitIntent("heist.look.pointer")}});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas});
 canvas.addEventListener('click',()=>{if(running&&!locked)canvas.requestPointerLock?.()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)keys={}});
