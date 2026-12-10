@@ -85,12 +85,12 @@ jobs:
                   if value.split("#", 1)[0].split("?", 1)[0] and not target.is_file():
                       raise SystemExit(f"{page}: missing local link/asset {value!r}")
               if page.name == "serialization-heist-fps.html":
-                  required = {"world", "overlay", "start", "arrival", "debrief", "again", "prompt", "intent"}
+                  required = {"world", "overlay", "start", "arrival", "skipArrival", "debrief", "again", "prompt", "intent"}
                   missing = required - parser.ids
                   if missing:
                       raise SystemExit("Missing FPS mission controls: " + ", ".join(sorted(missing)))
                   html = page.read_text(encoding="utf-8")
-                  for token in ("requestPointerLock", "pointerlockchange", "KeyW", "KeyE", "heist.move.forward", "heist.crew.briefing", "heist.security.disable-loop", "heist.vault.recover-ledger", "heist.look.pointer", "BROWSER ADAPTER", "ELEVATOR DESCENT", "shaftDrop", "setTimeout", "prefers-reduced-motion:reduce"):
+                  for token in ("requestPointerLock", "pointerlockchange", "KeyW", "KeyE", "heist.move.forward", "heist.crew.briefing", "heist.security.disable-loop", "heist.vault.recover-ledger", "heist.look.pointer", "BROWSER ADAPTER", "ELEVATOR DESCENT", "shaftDrop", "skipArrival", "reducedMotion?0:2200", "canvas.focus({preventScroll:true})", "setTimeout", "prefers-reduced-motion:reduce"):
                       if token not in html:
                           raise SystemExit(f"FPS interaction/accessibility contract missing: {token}")
                   if not parser.scripts:
@@ -122,7 +122,9 @@ jobs:
           brief = (root / "SERIALIZATION_HEIST_EXPERIENCE.md").read_text(encoding="utf-8")
           if "20-second five-beat cinematic" not in brief:
               raise SystemExit("Experience brief does not describe the implemented arrival sequence.")
-          print("Validated Pages entry points, local links, original cinematic/accessibility controls, FPS controls, semantic-intent mapping, and JavaScript syntax.")
+          if "FPS arrival" not in brief or "five-beat" not in brief or "prefers-reduced-motion" not in brief:
+              raise SystemExit("Experience brief does not distinguish both implemented arrival treatments.")
+          print("Validated Pages entry points, local links, original cinematic/accessibility controls, skippable motion-aware FPS arrival, semantic-intent mapping, and JavaScript syntax.")
           PY
 
       - name: Upload review artifact (no deployment)
