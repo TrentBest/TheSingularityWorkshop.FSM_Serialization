@@ -20,7 +20,7 @@
 </style>
 </head>
 <body>
-<canvas id="world" aria-label="First-person 3D-style mission environment"></canvas><div class="vignette"></div><div class="crosshair"></div><div id="prompt" role="status"></div>
+<canvas id="world" tabindex="0" aria-label="First-person mission environment. Keyboard controls: WASD to move, arrow keys to turn, E to interact."></canvas><div class="vignette"></div><div class="crosshair"></div><div id="prompt" role="status"></div>
 <div class="hud">
  <div class="topline"><div class="brand">TSW // GHOST CREW · OPERATION 08</div><div class="objective"><small id="phase">PHASE 00 · THE APPROACH</small><strong id="objective">Get inside. Leave no trace.</strong></div></div>
  <div class="crew"><small id="speaker">COMMS · THE FIXER</small><p id="radio">“You are on the floor. We are in your ear. No heroics—just clean work.”</p></div>
@@ -84,7 +84,7 @@ for(const s of sprites){const dx=s.x-player.x,dy=s.y-player.y,angle=Math.atan2(d
 }
 function update(t){if(!running)return;const dt=Math.min(.04,(t-last)/1000||0);last=t;const turn=(keys.ArrowLeft?-1:0)+(keys.ArrowRight?1:0);player.a+=turn*dt*1.8;const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),strafe=(keys.KeyD?1:0)-(keys.KeyA?1:0);if(forward||strafe){const speed=dt*2.35,dx=Math.cos(player.a)*forward*speed+Math.cos(player.a+Math.PI/2)*strafe*speed,dy=Math.sin(player.a)*forward*speed+Math.sin(player.a+Math.PI/2)*strafe*speed;move(dx,dy)}
 near=crew.filter(c=>!c.done&&dist(c,player)<1.25).sort((a,b)=>dist(a,player)-dist(b,player))[0]||null;prompt.textContent=near?'[ E ]  '+near.label+'  —  INTERACT':'';prompt.classList.toggle('show',!!near);cast();requestAnimationFrame(update)}
-function finishArrival(){if(!arrival.classList.contains('show'))return;clearTimeout(arrivalTimer);arrival.classList.remove('show');phase.textContent='PHASE 00 · THE APPROACH';objective.textContent='Meet the crew. Stay off the cameras.';running=true;last=performance.now();requestAnimationFrame(update)}
+function finishArrival(){if(!arrival.classList.contains('show'))return;clearTimeout(arrivalTimer);arrival.classList.remove('show');canvas.focus({preventScroll:true});phase.textContent='PHASE 00 · THE APPROACH';objective.textContent='Meet the crew. Stay off the cameras.';running=true;last=performance.now();requestAnimationFrame(update)}
 function start(){overlay.classList.add('hidden');emitIntent("heist.operation.enter");phase.textContent='ELEVATOR DESCENT · LEVEL 08';objective.textContent='Ninety seconds of blind coverage. Make them count.';speaker.textContent='COMMS · THE FIXER';radio.textContent='“Doors are sealed. Ghost has the cameras. Architect has the ledger. You have one clean pass.”';arrival.classList.add('show');running=false;canvas.requestPointerLock?.();const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;arrivalTimer=setTimeout(finishArrival,reducedMotion?0:2200)}
 document.getElementById('skipArrival').addEventListener('click',finishArrival);
 document.getElementById('start').addEventListener('click',start);
