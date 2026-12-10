@@ -47,7 +47,7 @@ FSM_UserIO remains outside the FSM_Serialization library's dependency graph. The
 ## Game mechanics
 
 - **Original mission arrival:** the non-FPS byte-crossing route begins with a silent, approximately 20-second five-beat cinematic: signal loss, runtime identity boundary, semantic selection, explicit byte contract, and recovery. It supports Skip, Replay, Escape-to-skip, focus management, and a reduced-motion presentation that shows all five beats without animation.
-- **FPS arrival:** The Quiet Byte uses a deliberately shorter Level 08 elevator transition (2.2 seconds at normal motion), with an explicit Skip control. When `prefers-reduced-motion` is enabled, the transition completes immediately and its shaft animation is suppressed. The skip control remains keyboard reachable; the browser route has no audio dependency.
+- **FPS arrival:** The Quiet Byte uses a deliberately shorter Level 08 elevator transition (2.2 seconds at normal motion), with an explicit Skip control. When `prefers-reduced-motion` is enabled, the transition completes immediately and its shaft animation is suppressed. The skip control receives focus when the arrival opens, Escape also skips it, and focus returns to the mission canvas when it closes; the browser route has no audio dependency.
 - These are two distinct arrival treatments, not one shared five-beat cinematic contract. The FPS route's crew/dialogue remains local draft material pending StoryBuilder's narrative review.
 - Each scene unlocks after a meaningful decision or inspection.
 - Score rewards correct semantic selection, explicit layout, rejection of truncated data, and understanding of round-trip identity.
