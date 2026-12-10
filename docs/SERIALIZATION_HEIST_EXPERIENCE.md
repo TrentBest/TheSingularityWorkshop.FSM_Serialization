@@ -3,7 +3,7 @@
 **Status:** First playable concept / domain-owned design draft  
 **Narrative coordination:** StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21)  
 **Domain work item:** [FSM_Serialization #13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/issues/13)  
-**Experience route:** [serialization-heist.html](serialization-heist.html)
+**Experience routes:** [First-person caper](serialization-heist-fps.html) · [Original mission](serialization-heist.html)
 
 ## The premise
 
@@ -23,6 +23,16 @@ FSM_Serialization owns technical truth: byte-stream contracts, Pack/Unpack behav
 
 This browser mission remains a **pedagogical simulation** of the package's documented principles. It uses browser byte primitives to make the mechanics visible; it is not executing the .NET package. A package-backed xUnit fixture now exercises the real .NET contracts in [SerializationHeistProofTests.cs](../TheSingularityWorkshop.FSM_Serialization.Tests/SerializationHeistProofTests.cs): exact golden bytes, reconstruction into a distinct object, and rejection of every truncated prefix without partial target mutation. The browser simulation and the .NET test are separate proof surfaces; neither is presented as the other.
 
+
+
+## FSM_UserIO integration boundary
+
+The heist's browser surface receives device-specific observations (keyboard codes and pointer movement). Its small browser adapter maps those observations to application-owned semantic names such as `heist.move.forward`, `heist.crew.briefing`, `heist.security.disable-loop`, and `heist.vault.recover-ledger`. This is a presentation-side mapping for the browser prototype; it does not load the .NET assembly and is not itself the FSM_UserIO package.
+
+The package-backed consumer proof references the published `TheSingularityWorkshop.FSM_UserIO` `0.1.0-alpha.1` package and creates real `SemanticIntent` values from the same heist interaction vocabulary. The source adapter translates a physical/software observation; FSM_UserIO carries the semantic intent; the consuming application remains responsible for interpreting, validating, authorizing, and executing it. An intent is not permission.
+
+FSM_UserIO remains outside the FSM_Serialization library's dependency graph. The sample composes both packages as a consumer: UserIO carries semantic interaction, while Serialization supplies the byte boundary for a separate domain-owned recovery record. The intent itself is not silently serialized as part of that record.
+
 ## Visitor arc
 
 1. **Arrival — the disappearing object.** A process is going dark. The visitor must preserve meaning without carrying the original runtime object.
@@ -36,8 +46,9 @@ This browser mission remains a **pedagogical simulation** of the package's docum
 
 ## Game mechanics
 
-- Arrival begins with a silent, approximately 20-second five-beat cinematic: signal loss, runtime identity boundary, semantic selection, explicit byte contract, and recovery. The visitor can skip immediately, replay it from the mission header, or use the reduced-motion presentation that shows all five beats without animation.
-- The arrival dialog keeps keyboard focus within its controls, makes the mission surface inert while open, supports Escape to skip, restores focus to the mission entry/replay control, and has no audio dependency.
+- **Original mission arrival:** the non-FPS byte-crossing route begins with a silent, approximately 20-second five-beat cinematic: signal loss, runtime identity boundary, semantic selection, explicit byte contract, and recovery. It supports Skip, Replay, Escape-to-skip, focus management, and a reduced-motion presentation that shows all five beats without animation.
+- **FPS arrival:** The Quiet Byte uses a deliberately shorter Level 08 elevator transition (2.2 seconds at normal motion), with an explicit Skip control. When `prefers-reduced-motion` is enabled, the transition completes immediately and its shaft animation is suppressed. The skip control receives focus when the arrival opens, Escape also skips it, and focus returns to the mission canvas when it closes; the browser route has no audio dependency.
+- These are two distinct arrival treatments, not one shared five-beat cinematic contract. The FPS route's crew/dialogue remains local draft material pending StoryBuilder's narrative review.
 - Each scene unlocks after a meaningful decision or inspection.
 - Score rewards correct semantic selection, explicit layout, rejection of truncated data, and understanding of round-trip identity.
 - Replay lets visitors change byte order or deliberately damage the transfer.
@@ -61,6 +72,7 @@ The separate .experience container proposal and reader prototype remain review m
 
 - **StoryBuilder:** mission narrative, scenes, choices, voice, continuity, replay structure, Workshop navigation.
 - **FSM_Serialization:** byte-operation truth, domain examples, tests, implementation claims, technical evidence.
+- **FSM_UserIO:** semantic interaction carrier used by the consumer sample; it does not own browser events, heist policy, or execution.
 - **GUI / GUI.SVG / Renderer / Visualize:** possible later presentation tools only where a real model or interaction contract exists; no fake live telemetry.
 - **Host / storage / transport:** separate boundaries, not silently absorbed into serialization.
 
@@ -76,3 +88,23 @@ The mission should become a destination in the Workshop's systems wing and conne
 6. Keyboard navigation, reduced motion, and no-audio operation work.
 7. Pages build/deploy evidence is separate from package CI evidence.
 8. Map the scenes to StoryBuilder’s shared grammar: Threshold (arrival), Encounter (cargo and pack), Understanding (byte report and reconstruction), Experiment (byte order and damaged transit), Adaptation (developer field assignment), and Passage (Performance Laboratory / StoryBuilder Archive).\n9. StoryBuilder reviews scene grammar and destination placement before narrative canon is declared.
+
+
+## First-person caper direction — The Quiet Byte
+
+The next presentation layer is **The Quiet Byte**, a first-person infiltration caper. It borrows the ensemble rhythm of a coordinated heist: the Fixer manages comms and timing, the Ghost creates a security blind spot, and the Architect knows the byte grammar. The visitor begins with a cinematic elevator descent into Level 08, physically moves through the facility, interacts with each crew objective, and recovers the semantic ledger.
+
+The FPS route is an illustrative browser scene with a ray-cast environment, animated elevator descent, keyboard movement, mouse look, proximity prompts, crew dialogue, semantic-intent labels, and a mission debrief. It is not a live .NET package execution, a production 3D engine, or a GPU Renderer backend. Its architectural inspiration is explicit:
+- **Visualize:** authored environment composition and meaningful scene elements, without claiming production volumetric effects.
+- **Renderer:** observer-relative representation and staged detail/reveal, without claiming a concrete graphics API or GPU execution path.
+- **Dungeon / SingularityCity:** first-person spatial orientation, environmental storytelling, and a sense of entering a place rather than navigating a document.
+
+The original browser mission remains available as a detailed mechanics fallback. The FPS debrief links the visitor back to the package-backed .NET evidence. The story wrapper and shared campaign continuity remain StoryBuilder's responsibility; FSM_Serialization owns the technical truth of the byte boundary.
+
+Acceptance for this presentation:
+1. The visitor sees the short elevator descent, can skip it, and can move, turn, and interact using keyboard controls; reduced-motion preference bypasses the wait and animation, mouse look is optional, and pointer lock can be released.
+2. Crew dialogue advances only when the corresponding mission objective is completed.
+3. The scene does not claim the browser simulation is executing the .NET package.
+4. The debrief distinguishes the educational scene from the package-backed test proof.
+5. The original mission remains reachable as a non-FPS fallback.
+6. The browser adapter's semantic vocabulary matches the package-backed .NET consumer sample, while the actual `SemanticIntent` type is exercised in CI through the FSM_UserIO package.

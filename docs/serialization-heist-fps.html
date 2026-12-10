@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b13">
+<meta name="description" content="An immersive first-person serialization caper: infiltrate the vault, recover meaning, and prove the byte boundary.">
+<title>The Quiet Byte · A Serialization Heist</title>
+<style>
+:root{color-scheme:dark;--ink:#edf6ff;--muted:#91a9bd;--cyan:#71e4f2;--gold:#f4c878;--green:#91e4b4;--red:#ff9189;--line:#29465c}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050911;color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}button,a{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;background:#070d17}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 35%,#03060cc9 100%);z-index:2}
+.hud{position:fixed;z-index:4;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,2vw,26px)}
+.topline,.bottomline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.brand,.objective,.crew,.controls,.caption{background:#07111ddd;border:1px solid #315168;border-radius:12px;backdrop-filter:blur(12px);box-shadow:0 10px 35px #0007}.brand{padding:9px 13px;font:800 11px ui-monospace,monospace;letter-spacing:.16em;color:var(--cyan)}.objective{padding:12px 15px;max-width:min(370px,54vw)}.objective small{display:block;color:var(--cyan);font:800 10px ui-monospace,monospace;letter-spacing:.16em}.objective strong{display:block;margin-top:4px;font-size:14px}.crew{align-self:flex-start;max-width:min(420px,65vw);padding:12px 15px;border-left:3px solid var(--gold)}.crew small{display:block;color:var(--gold);font:800 10px ui-monospace,monospace;letter-spacing:.14em}.crew p{margin:4px 0 0;color:#d5e5f2;font-size:13px}.bottomline{align-items:end}.controls{padding:9px 12px;color:var(--muted);font-size:11px}.controls b{color:var(--ink)}.caption{padding:10px 14px;color:var(--cyan);font:800 10px ui-monospace,monospace;letter-spacing:.12em}.intent{padding:9px 12px;border:1px solid #315b4d;border-radius:12px;background:#071812e8;color:var(--green);font:800 10px ui-monospace,monospace;letter-spacing:.08em;max-width:42vw;overflow-wrap:anywhere}.crosshair{position:fixed;z-index:3;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#d8faff;box-shadow:0 0 8px #71e4f2}.crosshair:before{width:1px;height:18px;left:8px}.crosshair:after{height:1px;width:18px;top:8px}
+#prompt{position:fixed;z-index:5;left:50%;top:calc(50% + 30px);transform:translateX(-50%);padding:8px 13px;border:1px solid #5d8997;border-radius:999px;background:#07121eea;color:#eafaff;font:800 11px ui-monospace,monospace;letter-spacing:.1em;opacity:0;transition:opacity .15s;pointer-events:none}#prompt.show{opacity:1}
+#overlay{position:fixed;z-index:10;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 40%,#19394cdd,#060a13f5 72%)}#overlay.hidden{display:none}.brief{width:min(780px,100%);max-height:92vh;overflow:auto;padding:clamp(22px,5vw,52px);border:1px solid #52758a;border-radius:22px;background:linear-gradient(145deg,#10273a,#09131f 72%);box-shadow:0 35px 120px #000c;position:relative}.brief:before{content:"";position:absolute;inset:9px;border:1px solid #29495d;border-radius:15px;pointer-events:none}.kicker{color:var(--cyan);font:800 10px ui-monospace,monospace;letter-spacing:.22em}.brief h1{font-size:clamp(42px,8vw,82px);line-height:.91;letter-spacing:-.065em;margin:18px 0}.brief h1 em{color:var(--gold);font-style:normal}.brief p{max-width:650px;color:#b8ccdc;font-size:16px}.crewlist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}.crewlist div{padding:12px;border:1px solid var(--line);border-radius:10px;background:#0a1724}.crewlist b{display:block;color:var(--gold);font-size:11px}.crewlist span{color:var(--muted);font-size:11px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.btn{border:1px solid #42657a;border-radius:999px;padding:11px 17px;background:#12283a;color:var(--ink);font-weight:800;cursor:pointer}.btn.primary{background:var(--cyan);color:#06141a;border-color:var(--cyan)}.fine{font-size:11px!important;color:#8199ad!important;margin-top:18px}
+#arrival{display:none;position:fixed;z-index:11;inset:0;place-items:center;overflow:hidden;background:#02060cf5}#arrival.show{display:grid;animation:arriveFade .25s ease-out}.shaft{position:absolute;inset:-25%;background:repeating-linear-gradient(0deg,transparent 0 46px,#71e4f21a 47px 49px),linear-gradient(90deg,#02060b,#142d40 48%,#02060b);animation:shaftDrop 1.8s linear infinite}.shaft:before,.shaft:after{content:"";position:absolute;top:0;bottom:0;width:3px;background:linear-gradient(transparent,#71e4f2aa,transparent);box-shadow:0 0 28px #71e4f288}.shaft:before{left:24%}.shaft:after{right:24%}.arrival-card{z-index:1;text-align:center;padding:26px 34px;border:1px solid #456c80;border-radius:18px;background:#06111de8;box-shadow:0 20px 90px #000b;max-width:min(560px,90vw)}.arrival-card small{display:block;color:var(--cyan);font:800 10px ui-monospace,monospace;letter-spacing:.25em}.arrival-card strong{display:block;margin:12px 0;font:900 clamp(52px,10vw,100px)/.9 ui-monospace,monospace;letter-spacing:-.08em;color:var(--gold);text-shadow:0 0 32px #f4c87855}.arrival-card p{margin:12px 0 0;color:#c1d3e0;font-size:13px;letter-spacing:.08em;text-transform:uppercase}#skipArrival{margin-top:20px;border:1px solid #52758a;border-radius:999px;padding:9px 16px;background:#10283a;color:var(--ink);font-weight:800;cursor:pointer}#skipArrival:focus-visible{outline:3px solid var(--gold);outline-offset:4px}@keyframes shaftDrop{from{transform:translateY(-8%)}to{transform:translateY(8%)}}@keyframes arriveFade{from{opacity:0}to{opacity:1}}
+#debrief{display:none;position:fixed;z-index:12;inset:0;place-items:center;padding:20px;background:#030811ed}#debrief.show{display:grid}.report{width:min(700px,100%);padding:30px;border:1px solid #52758a;border-radius:18px;background:#0d1b2a}.report h2{font-size:clamp(30px,6vw,54px);margin:8px 0}.report li{color:#c2d4e1;margin:.5rem 0}.stamp{color:var(--green);font:800 11px ui-monospace,monospace;letter-spacing:.16em}
+@media(max-width:650px){.crewlist{grid-template-columns:1fr}.crew{max-width:75vw}.controls{max-width:62vw}.objective{max-width:55vw}.brand{font-size:9px}.bottomline{align-items:end}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="world" tabindex="0" aria-label="First-person mission environment. Keyboard controls: WASD to move, arrow keys to turn, E to interact."></canvas><div class="vignette"></div><div class="crosshair"></div><div id="prompt" role="status"></div>
+<div class="hud">
+ <div class="topline"><div class="brand">TSW // GHOST CREW · OPERATION 08</div><div class="objective"><small id="phase">PHASE 00 · THE APPROACH</small><strong id="objective">Get inside. Leave no trace.</strong></div></div>
+ <div class="crew"><small id="speaker">COMMS · THE FIXER</small><p id="radio">“You are on the floor. We are in your ear. No heroics—just clean work.”</p></div>
+ <div class="bottomline"><div class="controls"><b>W A S D</b> move · <b>← →</b> turn · <b>mouse</b> look · <b>E</b> interact · <b>ESC</b> release cursor</div><div class="intent" id="intent" aria-live="polite">BROWSER ADAPTER · awaiting semantic interaction</div><div class="caption" id="status">CREW LINK · SECURE</div></div>
+</div>
+<div id="overlay" role="dialog" aria-modal="true" aria-labelledby="title">
+ <div class="brief"><div class="kicker">A WORKSHOP ORIGINAL · FIRST-PERSON CAPER</div><h1 id="title">THE QUIET<br><em>BYTE.</em></h1>
+ <p>The vault contains a state no one can afford to lose. The original process is going dark. Your crew can get you to the data—but only you can decide what deserves to cross the boundary.</p>
+ <div class="crewlist"><div><b>THE FIXER</b><span>Comms, timing, clean exits</span></div><div><b>THE GHOST</b><span>Security loops and blind spots</span></div><div><b>THE ARCHITECT</b><span>Knows the vault’s byte grammar</span></div></div>
+ <div class="actions"><button class="btn primary" id="start">Take the elevator down →</button><a class="btn" href="index.html">Back to the systems chamber</a></div>
+ <p class="fine">Desktop FPS prototype · Click to capture mouse · WASD to move · Arrow keys also turn · E to interact · Esc releases the cursor. The browser adapter maps raw controls to application-owned semantic intent names; the companion .NET proof uses the actual FSM_UserIO SemanticIntent package. The browser does not load or execute the .NET assembly, FSM_Serialization, or a live GPU Renderer backend. <a href="../samples/SerializationHeist/Program.cs">Inspect the package-backed consumer proof</a>.</p></div>
+</div>
+<div id="arrival" role="dialog" aria-modal="true" aria-label="Level 08 elevator arrival" aria-live="polite"><div class="shaft"></div><div class="arrival-card"><small>THE QUIET BYTE · DESCENT IN PROGRESS</small><strong>LEVEL 08</strong><p>Elevator sealed · Cameras blind · Crew standing by</p><button class="btn" id="skipArrival" type="button">Skip descent →</button></div></div>
+<div id="debrief" role="dialog" aria-modal="true" aria-labelledby="debrief-title"><div class="report"><div class="stamp">OPERATION COMPLETE · EVIDENCE SECURED</div><h2 id="debrief-title">The object stayed.<br>The meaning made it.</h2><p>You recovered the semantic payload without confusing it with the process that once held it.</p><ul><li>Domain meaning selected by the owner.</li><li>Representation contract made explicit.</li><li>Bytes transferred as bytes—not as an object reference.</li><li>Reconstruction belongs to the receiving domain.</li></ul><p><b>Actual package proof:</b> the .NET consumer sample uses FSM_UserIO SemanticIntent for application-owned interactions, then independently exercises FSM_Serialization golden bytes, reconstruction into a distinct object, and rejection of truncated input. The browser scene is a separate adapter-level illustration.</p><div class="actions"><button class="btn primary" id="again">Run the operation again</button><a class="btn" href="SERIALIZATION_HEIST_EXPERIENCE.md">Mission design & ownership</a><a class="btn" href="index.html">Systems chamber</a></div></div></div>
+<script>
+(()=>{
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d',{alpha:false});
+const overlay=document.getElementById('overlay'),arrival=document.getElementById('arrival'),debrief=document.getElementById('debrief');
+const phase=document.getElementById('phase'),objective=document.getElementById('objective'),speaker=document.getElementById('speaker'),radio=document.getElementById('radio'),status=document.getElementById('status'),prompt=document.getElementById('prompt'),intent=document.getElementById('intent');
+const map=[
+"111111111111",
+"100000000001",
+"101110110101",
+"100010000001",
+"111010111101",
+"100000010001",
+"101110000101",
+"100010110001",
+"100000000001",
+"111111111111"
+];
+const crew=[
+{x:2.5,y:1.5,label:"CREW COMMS",kind:"crew",done:false,act:0},
+{x:8.5,y:2.5,label:"SECURITY LOOP",kind:"security",done:false,act:1},
+{x:8.5,y:7.5,label:"VAULT LEDGER",kind:"vault",done:false,act:2}
+];
+const lines=[
+["THE FIXER","“Crew is in position. The old process is dying. We need the fields, not the furniture.”"],
+["THE GHOST","“Camera loop is mine. Your stream is clean. Don't confuse a clean transfer with permission to publish.”"],
+["THE ARCHITECT","“Ledger is open. Field order, widths, and byte order are the contract. The serializer won't invent them for you.”"]
+];
+let player={x:1.5,y:1.5,a:0.12},keys={},running=false,last=0,near=null,done=0,locked=false,arrivalTimer=0;
+const tile=(x,y)=>{const r=Math.floor(y),c=Math.floor(x);return !map[r]||map[r][c]!=="0"};
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const keyIntents={KeyW:"heist.move.forward",KeyA:"heist.move.left",KeyS:"heist.move.backward",KeyD:"heist.move.right",ArrowLeft:"heist.look.left",ArrowRight:"heist.look.right"};
+function emitIntent(name){intent.textContent="BROWSER ADAPTER · SEMANTIC INTENT · "+name}
+function resize(){const d=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.floor(innerWidth*d);canvas.height=Math.floor(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',resize);resize();
+function move(dx,dy){const nx=player.x+dx,ny=player.y+dy;if(!tile(nx,player.y))player.x=nx;if(!tile(player.x,ny))player.y=ny}
+function interact(){if(!near)return;const item=near;if(item.done)return;emitIntent(item.kind==="crew"?"heist.crew.briefing":item.kind==="security"?"heist.security.disable-loop":"heist.vault.recover-ledger");item.done=true;done++;status.textContent=['CREW LINK · SECURE','CAMERAS · LOOPED','VAULT · OPEN','PAYLOAD · RECOVERED'][done];speaker.textContent='COMMS · '+lines[item.act][0];radio.textContent=lines[item.act][1];
+if(item.kind==='crew'){phase.textContent='PHASE 01 · THE GHOST';objective.textContent='Blind the cameras. Keep the corridor quiet.'}
+if(item.kind==='security'){phase.textContent='PHASE 02 · THE VAULT';objective.textContent='Reach the ledger. Read the contract before you lift it.'}
+if(item.kind==='vault'){phase.textContent='PHASE 03 · EXTRACTION';objective.textContent='Payload secured. Reconstruct meaning on the far side.';setTimeout(()=>{running=false;document.exitPointerLock?.();debrief.classList.add('show')},1300)}
+}
+function cast(){const w=innerWidth,h=innerHeight;ctx.fillStyle='#101b2b';ctx.fillRect(0,0,w,h/2);const sky=ctx.createLinearGradient(0,0,0,h/2);sky.addColorStop(0,'#07101d');sky.addColorStop(1,'#20394a');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h/2);const floor=ctx.createLinearGradient(0,h/2,0,h);floor.addColorStop(0,'#182432');floor.addColorStop(1,'#05080f');ctx.fillStyle=floor;ctx.fillRect(0,h/2,w,h/2);
+const strips=Math.ceil(w/2),zbuf=new Array(strips),fov=Math.PI/2.9;
+for(let i=0;i<strips;i++){const angle=player.a+(i/strips-.5)*fov,rx=Math.cos(angle),ry=Math.sin(angle);let d=0,hit=0,side=0;while(d<18&&!hit){d+=.025;const x=player.x+rx*d,y=player.y+ry*d;if(tile(x,y)){hit=1;side=(Math.floor(x)!==Math.floor(x-rx*.025))?1:0}}
+const corrected=d*Math.cos(angle-player.a);zbuf[i]=corrected;const wallH=Math.min(h*1.4,h/(corrected+.12)),top=h/2-wallH/2;const shade=Math.max(22,155-corrected*12-(side?26:0));ctx.fillStyle='rgb('+Math.floor(shade*.55)+','+Math.floor(shade*.82)+','+shade+')';ctx.fillRect(i*2,top,2,wallH);if(i%32===0){ctx.fillStyle='#b2e4ed22';ctx.fillRect(i*2,top,1,wallH)}}
+const sprites=crew.map(c=>({...c,d:dist(player,c)})).sort((a,b)=>b.d-a.d);
+for(const s of sprites){const dx=s.x-player.x,dy=s.y-player.y,angle=Math.atan2(dy,dx)-player.a;const norm=Math.atan2(Math.sin(angle),Math.cos(angle));if(Math.abs(norm)>fov*.62||s.d<.25)continue;const sx=(.5+norm/fov)*w,idx=Math.max(0,Math.min(strips-1,Math.floor(sx/2)));if(zbuf[idx]<s.d-.2)continue;const size=Math.min(h*.48,h/(s.d+.2)*.5),y=h/2+size*.18;ctx.save();ctx.translate(sx,y);const color=s.done?'#75dcae':s.kind==='vault'?'#efc66f':s.kind==='security'?'#70d9ef':'#c1a4ff';ctx.shadowColor=color;ctx.shadowBlur=22;ctx.fillStyle=color;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(0,-size*.4,size*.16,0,Math.PI*2);ctx.fill();ctx.fillRect(-size*.13,-size*.22,size*.26,size*.56);ctx.fillStyle='#07111c';ctx.globalAlpha=1;ctx.font='bold '+Math.max(8,size*.11)+'px ui-monospace';ctx.textAlign='center';ctx.fillText(s.done?'CLEARED':s.kind.toUpperCase(),0,size*.52);ctx.restore()}
+}
+function update(t){if(!running)return;const dt=Math.min(.04,(t-last)/1000||0);last=t;const turn=(keys.ArrowLeft?-1:0)+(keys.ArrowRight?1:0);player.a+=turn*dt*1.8;const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),strafe=(keys.KeyD?1:0)-(keys.KeyA?1:0);if(forward||strafe){const speed=dt*2.35,dx=Math.cos(player.a)*forward*speed+Math.cos(player.a+Math.PI/2)*strafe*speed,dy=Math.sin(player.a)*forward*speed+Math.sin(player.a+Math.PI/2)*strafe*speed;move(dx,dy)}
+near=crew.filter(c=>!c.done&&dist(c,player)<1.25).sort((a,b)=>dist(a,player)-dist(b,player))[0]||null;prompt.textContent=near?'[ E ]  '+near.label+'  —  INTERACT':'';prompt.classList.toggle('show',!!near);cast();requestAnimationFrame(update)}
+function finishArrival(){if(!arrival.classList.contains('show'))return;clearTimeout(arrivalTimer);arrival.classList.remove('show');canvas.focus({preventScroll:true});phase.textContent='PHASE 00 · THE APPROACH';objective.textContent='Meet the crew. Stay off the cameras.';running=true;last=performance.now();requestAnimationFrame(update)}
+function start(){overlay.classList.add('hidden');emitIntent("heist.operation.enter");phase.textContent='ELEVATOR DESCENT · LEVEL 08';objective.textContent='Ninety seconds of blind coverage. Make them count.';speaker.textContent='COMMS · THE FIXER';radio.textContent='“Doors are sealed. Ghost has the cameras. Architect has the ledger. You have one clean pass.”';arrival.classList.add('show');document.getElementById('skipArrival').focus({preventScroll:true});running=false;canvas.requestPointerLock?.();const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;arrivalTimer=setTimeout(finishArrival,reducedMotion?0:2200)}
+document.getElementById('skipArrival').addEventListener('click',finishArrival);
+document.getElementById('start').addEventListener('click',start);
+document.getElementById('again').addEventListener('click',()=>{player={x:1.5,y:1.5,a:.12};crew.forEach(c=>c.done=false);done=0;phase.textContent='PHASE 00 · THE APPROACH';objective.textContent='Get inside. Leave no trace.';speaker.textContent='COMMS · THE FIXER';radio.textContent='“You are on the floor. We are in your ear. No heroics—just clean work.”';status.textContent='CREW LINK · SECURE';debrief.classList.remove('show');start()});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(keyIntents[e.code])emitIntent(keyIntents[e.code]);if(e.code==='KeyE')interact();if(e.code==='Escape'&&arrival.classList.contains('show'))finishArrival();if(e.code.startsWith('Arrow'))e.preventDefault()});
+document.addEventListener('keyup',e=>keys[e.code]=false);
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&running){player.a+=e.movementX*.0025;if(Math.abs(e.movementX)>1)emitIntent("heist.look.pointer")}});
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas});
+canvas.addEventListener('click',()=>{if(running&&!locked)canvas.requestPointerLock?.()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keys={}});
+})();
+</script>
+</body></html>
