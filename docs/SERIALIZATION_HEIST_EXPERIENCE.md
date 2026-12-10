@@ -46,8 +46,9 @@ FSM_UserIO remains outside the FSM_Serialization library's dependency graph. The
 
 ## Game mechanics
 
-- Arrival begins with a silent, approximately 20-second five-beat cinematic: signal loss, runtime identity boundary, semantic selection, explicit byte contract, and recovery. The visitor can skip immediately, replay it from the mission header, or use the reduced-motion presentation that shows all five beats without animation.
-- The arrival dialog keeps keyboard focus within its controls, makes the mission surface inert while open, supports Escape to skip, restores focus to the mission entry/replay control, and has no audio dependency.
+- **Original mission arrival:** the non-FPS byte-crossing route begins with a silent, approximately 20-second five-beat cinematic: signal loss, runtime identity boundary, semantic selection, explicit byte contract, and recovery. It supports Skip, Replay, Escape-to-skip, focus management, and a reduced-motion presentation that shows all five beats without animation.
+- **FPS arrival:** The Quiet Byte uses a deliberately shorter Level 08 elevator transition (2.2 seconds at normal motion), with an explicit Skip control. When `prefers-reduced-motion` is enabled, the transition completes immediately and its shaft animation is suppressed. The skip control remains keyboard reachable; the browser route has no audio dependency.
+- These are two distinct arrival treatments, not one shared five-beat cinematic contract. The FPS route's crew/dialogue remains local draft material pending StoryBuilder's narrative review.
 - Each scene unlocks after a meaningful decision or inspection.
 - Score rewards correct semantic selection, explicit layout, rejection of truncated data, and understanding of round-trip identity.
 - Replay lets visitors change byte order or deliberately damage the transfer.
@@ -101,7 +102,7 @@ The FPS route is an illustrative browser scene with a ray-cast environment, anim
 The original browser mission remains available as a detailed mechanics fallback. The FPS debrief links the visitor back to the package-backed .NET evidence. The story wrapper and shared campaign continuity remain StoryBuilder's responsibility; FSM_Serialization owns the technical truth of the byte boundary.
 
 Acceptance for this presentation:
-1. The visitor sees the elevator descent, then can move, turn, and interact using keyboard controls; mouse look is optional and pointer lock can be released.
+1. The visitor sees the short elevator descent, can skip it, and can move, turn, and interact using keyboard controls; reduced-motion preference bypasses the wait and animation, mouse look is optional, and pointer lock can be released.
 2. Crew dialogue advances only when the corresponding mission objective is completed.
 3. The scene does not claim the browser simulation is executing the .NET package.
 4. The debrief distinguishes the educational scene from the package-backed test proof.
