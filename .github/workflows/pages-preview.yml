@@ -90,7 +90,7 @@ jobs:
                   if missing:
                       raise SystemExit("Missing FPS mission controls: " + ", ".join(sorted(missing)))
                   html = page.read_text(encoding="utf-8")
-                  for token in ("requestPointerLock", "pointerlockchange", "KeyW", "KeyE", "heist.move.forward", "heist.crew.briefing", "heist.security.disable-loop", "heist.vault.recover-ledger", "heist.look.pointer", "BROWSER ADAPTER", "ELEVATOR DESCENT", "shaftDrop", "skipArrival", "reducedMotion?0:2200", "canvas.focus({preventScroll:true})", "setTimeout", "prefers-reduced-motion:reduce"):
+                  for token in ("requestPointerLock", "pointerlockchange", "KeyW", "KeyE", "heist.move.forward", "heist.crew.briefing", "heist.security.disable-loop", "heist.vault.recover-ledger", "heist.look.pointer", "BROWSER ADAPTER", "ELEVATOR DESCENT", "shaftDrop", "skipArrival", "reducedMotion?0:2200", "skipArrival').focus({preventScroll:true})", "canvas.focus({preventScroll:true})", "role=\"dialog\" aria-modal=\"true\"", "e.code==='Escape'&&arrival.classList.contains('show')", "setTimeout", "prefers-reduced-motion:reduce"):
                       if token not in html:
                           raise SystemExit(f"FPS interaction/accessibility contract missing: {token}")
                   if not parser.scripts:
