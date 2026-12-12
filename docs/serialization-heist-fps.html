@@ -15,21 +15,41 @@
 #overlay{position:fixed;z-index:10;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 40%,#19394cdd,#060a13f5 72%)}#overlay.hidden{display:none}.brief{width:min(780px,100%);max-height:92vh;overflow:auto;padding:clamp(22px,5vw,52px);border:1px solid #52758a;border-radius:22px;background:linear-gradient(145deg,#10273a,#09131f 72%);box-shadow:0 35px 120px #000c;position:relative}.brief:before{content:"";position:absolute;inset:9px;border:1px solid #29495d;border-radius:15px;pointer-events:none}.kicker{color:var(--cyan);font:800 10px ui-monospace,monospace;letter-spacing:.22em}.brief h1{font-size:clamp(42px,8vw,82px);line-height:.91;letter-spacing:-.065em;margin:18px 0}.brief h1 em{color:var(--gold);font-style:normal}.brief p{max-width:650px;color:#b8ccdc;font-size:16px}.crewlist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}.crewlist div{padding:12px;border:1px solid var(--line);border-radius:10px;background:#0a1724}.crewlist b{display:block;color:var(--gold);font-size:11px}.crewlist span{color:var(--muted);font-size:11px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.btn{border:1px solid #42657a;border-radius:999px;padding:11px 17px;background:#12283a;color:var(--ink);font-weight:800;cursor:pointer}.btn.primary{background:var(--cyan);color:#06141a;border-color:var(--cyan)}.fine{font-size:11px!important;color:#8199ad!important;margin-top:18px}
 #arrival{display:none;position:fixed;z-index:11;inset:0;place-items:center;overflow:hidden;background:#02060cf5}#arrival.show{display:grid;animation:arriveFade .25s ease-out}.shaft{position:absolute;inset:-25%;background:repeating-linear-gradient(0deg,transparent 0 46px,#71e4f21a 47px 49px),linear-gradient(90deg,#02060b,#142d40 48%,#02060b);animation:shaftDrop 1.8s linear infinite}.shaft:before,.shaft:after{content:"";position:absolute;top:0;bottom:0;width:3px;background:linear-gradient(transparent,#71e4f2aa,transparent);box-shadow:0 0 28px #71e4f288}.shaft:before{left:24%}.shaft:after{right:24%}.arrival-card{z-index:1;text-align:center;padding:26px 34px;border:1px solid #456c80;border-radius:18px;background:#06111de8;box-shadow:0 20px 90px #000b;max-width:min(560px,90vw)}.arrival-card small{display:block;color:var(--cyan);font:800 10px ui-monospace,monospace;letter-spacing:.25em}.arrival-card strong{display:block;margin:12px 0;font:900 clamp(52px,10vw,100px)/.9 ui-monospace,monospace;letter-spacing:-.08em;color:var(--gold);text-shadow:0 0 32px #f4c87855}.arrival-card p{margin:12px 0 0;color:#c1d3e0;font-size:13px;letter-spacing:.08em;text-transform:uppercase}#skipArrival{margin-top:20px;border:1px solid #52758a;border-radius:999px;padding:9px 16px;background:#10283a;color:var(--ink);font-weight:800;cursor:pointer}#skipArrival:focus-visible{outline:3px solid var(--gold);outline-offset:4px}@keyframes shaftDrop{from{transform:translateY(-8%)}to{transform:translateY(8%)}}@keyframes arriveFade{from{opacity:0}to{opacity:1}}
 #debrief{display:none;position:fixed;z-index:12;inset:0;place-items:center;padding:20px;background:#030811ed}#debrief.show{display:grid}.report{width:min(700px,100%);padding:30px;border:1px solid #52758a;border-radius:18px;background:#0d1b2a}.report h2{font-size:clamp(30px,6vw,54px);margin:8px 0}.report li{color:#c2d4e1;margin:.5rem 0}.stamp{color:var(--green);font:800 11px ui-monospace,monospace;letter-spacing:.16em}
+
+#terminal{position:fixed;z-index:13;inset:0;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 42%,#12384bdc,#030811ed 76%);backdrop-filter:blur(8px)}
+#terminal[hidden]{display:none}
+.terminal-shell{width:min(760px,100%);max-height:90vh;overflow:auto;padding:clamp(20px,4vw,38px);border:1px solid #5c8b9b;border-radius:18px;background:linear-gradient(145deg,#102b3bfa,#07121ff5 72%);box-shadow:0 28px 100px #000c}
+.terminal-kicker{color:var(--cyan);font:800 10px ui-monospace,monospace;letter-spacing:.2em}
+.terminal-shell h2{font-size:clamp(28px,5vw,48px);letter-spacing:-.04em;margin:10px 0}
+#terminal-copy{color:#bfd2df;max-width:650px}
+#terminal-question{margin:20px 0 12px;color:var(--gold);font-weight:800}
+#terminal-choices{display:grid;gap:9px}
+.choice{width:100%;text-align:left;border:1px solid #42657a;border-radius:11px;padding:13px 15px;background:#0b1b29;color:var(--ink);cursor:pointer}
+.choice:hover{border-color:var(--cyan);background:#123044}
+.choice:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#terminal-feedback{min-height:44px;color:var(--green);margin:16px 0 8px}
+#terminal-feedback.bad{color:var(--red)}
+#terminal-close{margin-top:8px}
+.station-readout{display:inline-block;margin:6px 6px 0 0;padding:5px 8px;border:1px solid #31566a;border-radius:6px;color:var(--cyan);font:800 10px ui-monospace,monospace}
+
 @media(max-width:650px){.crewlist{grid-template-columns:1fr}.crew{max-width:75vw}.controls{max-width:62vw}.objective{max-width:55vw}.brand{font-size:9px}.bottomline{align-items:end}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <canvas id="world" tabindex="0" aria-label="First-person mission environment. Keyboard controls: WASD to move, arrow keys to turn, E to interact."></canvas><div class="vignette"></div><div class="crosshair"></div><div id="prompt" role="status"></div>
+<div id="terminal" role="dialog" aria-modal="true" aria-labelledby="terminal-title" aria-describedby="terminal-copy" hidden>
+ <div class="terminal-shell"><div class="terminal-kicker">FIELD INSTRUMENT · LOCAL TEACHING SIMULATION</div><h2 id="terminal-title">RECOVERY CONSOLE</h2><p id="terminal-copy"></p><div id="terminal-question"></div><div id="terminal-choices"></div><p id="terminal-feedback" role="status" aria-live="polite"></p><button class="btn" id="terminal-close" type="button">Return to corridor</button></div>
+</div>
 <div class="hud">
- <div class="topline"><div class="brand">TSW // GHOST CREW · OPERATION 08</div><div class="objective"><small id="phase">PHASE 00 · THE APPROACH</small><strong id="objective">Get inside. Leave no trace.</strong></div></div>
- <div class="crew"><small id="speaker">COMMS · THE FIXER</small><p id="radio">“You are on the floor. We are in your ear. No heroics—just clean work.”</p></div>
- <div class="bottomline"><div class="controls"><b>W A S D</b> move · <b>← →</b> turn · <b>mouse</b> look · <b>E</b> interact · <b>ESC</b> release cursor</div><div class="intent" id="intent" aria-live="polite">BROWSER ADAPTER · awaiting semantic interaction</div><div class="caption" id="status">CREW LINK · SECURE</div></div>
+ <div class="topline"><div class="brand">TSW // GHOST CREW · OPERATION 08</div><div class="objective"><small id="phase">PHASE 00 · THE APPROACH</small><strong id="objective">Recover meaning before the source process disappears.</strong></div></div>
+ <div class="crew"><small id="speaker">COMMS · RECOVERY CONTROL</small><p id="radio">“You are on the floor. We are in your ear. No heroics—just clean work.”</p></div>
+ <div class="bottomline"><div class="controls"><b>W A S D</b> move · <b>← →</b> turn · <b>mouse</b> look · <b>E</b> interact · <b>ESC</b> release cursor</div><div class="intent" id="intent" aria-live="polite">BROWSER ADAPTER · awaiting semantic interaction</div><div class="caption" id="status">MASTERY 000 / 800 · 0 RETRIES</div></div>
 </div>
 <div id="overlay" role="dialog" aria-modal="true" aria-labelledby="title">
- <div class="brief"><div class="kicker">A WORKSHOP ORIGINAL · FIRST-PERSON CAPER</div><h1 id="title">THE QUIET<br><em>BYTE.</em></h1>
- <p>The vault contains a state no one can afford to lose. The original process is going dark. Your crew can get you to the data—but only you can decide what deserves to cross the boundary.</p>
- <div class="crewlist"><div><b>THE FIXER</b><span>Comms, timing, clean exits</span></div><div><b>THE GHOST</b><span>Security loops and blind spots</span></div><div><b>THE ARCHITECT</b><span>Knows the vault’s byte grammar</span></div></div>
+ <div class="brief"><div class="kicker">A WORKSHOP ORIGINAL · FIRST-PERSON RECOVERY EXPEDITION</div><h1 id="title">THE QUIET<br><em>BYTE.</em></h1>
+ <p>A live process is failing. Explore the recovery facility, inspect the cargo, author its byte contract, pack the representation, survive damaged transit, and reconstruct meaning on the far side. The object cannot cross. Its representation can.</p>
+ <div class="crewlist"><div><b>THE FIXER</b><span>Comms, timing, clean exits</span></div><div><b>SOURCE ENGINEER</b><span>Security loops and blind spots</span></div><div><b>FORMAT ENGINEER</b><span>Knows the vault’s byte grammar</span></div></div>
  <div class="actions"><button class="btn primary" id="start">Take the elevator down →</button><a class="btn" href="index.html">Back to the systems chamber</a></div>
  <p class="fine">Desktop FPS prototype · Click to capture mouse · WASD to move · Arrow keys also turn · E to interact · Esc releases the cursor. The browser adapter maps raw controls to application-owned semantic intent names; the companion .NET proof uses the actual FSM_UserIO SemanticIntent package. The browser does not load or execute the .NET assembly, FSM_Serialization, or a live GPU Renderer backend. <a href="../samples/SerializationHeist/Program.cs">Inspect the package-backed consumer proof</a>.</p></div>
 </div>
@@ -38,63 +58,116 @@
 <script>
 (()=>{
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d',{alpha:false});
-const overlay=document.getElementById('overlay'),arrival=document.getElementById('arrival'),debrief=document.getElementById('debrief');
+const overlay=document.getElementById('overlay'),arrival=document.getElementById('arrival'),debrief=document.getElementById('debrief'),terminal=document.getElementById('terminal');
 const phase=document.getElementById('phase'),objective=document.getElementById('objective'),speaker=document.getElementById('speaker'),radio=document.getElementById('radio'),status=document.getElementById('status'),prompt=document.getElementById('prompt'),intent=document.getElementById('intent');
-const map=[
-"111111111111",
-"100000000001",
-"101110110101",
-"100010000001",
-"111010111101",
-"100000010001",
-"101110000101",
-"100010110001",
-"100000000001",
-"111111111111"
+const terminalTitle=document.getElementById('terminal-title'),terminalCopy=document.getElementById('terminal-copy'),terminalQuestion=document.getElementById('terminal-question'),terminalChoices=document.getElementById('terminal-choices'),terminalFeedback=document.getElementById('terminal-feedback'),terminalClose=document.getElementById('terminal-close');
+const map=["111111111111","100000000001","101110110101","100010000001","111010111101","100000010001","101110000101","100010110001","100000000001","111111111111"];
+const stations=[
+{id:"cargo",x:2.5,y:1.5,name:"SOURCE CARGO",kind:"source",objective:"Inspect the failing process. Preserve meaning, not runtime baggage.",brief:"The source process is collapsing. Inspect the record and decide which values belong to its domain. Runtime identity, caches, and open handles cannot cross as meaning.",steps:[{question:"What belongs in the recovery payload?",choices:[{label:"Domain fields: Id, Health, PositionX",correct:true,why:"Correct. These are the domain-owned values in the teaching record. The object address, caches, and open stream are not part of its meaning."},{label:"Managed object address, cache, and open stream",why:"Those are runtime details. They may disappear with the process and are not the domain values the receiver needs."},{label:"Every field discovered automatically at runtime",why:"A generic serializer must not silently invent the domain's schema. The owning type decides what its representation means."}]}]},
+{id:"contract",x:5.5,y:3.5,name:"FORMAT WORKBENCH",kind:"format",objective:"Author an explicit contract: order, widths, signedness, and byte order.",brief:"The receiving side needs a grammar. The format belongs to the domain type—not to guesswork inside the stream primitive.",steps:[{question:"Choose the declared wire contract for this record.",choices:[{label:"Id → Health → PositionX; each signed Int32; little-endian",correct:true,why:"Correct. Three signed 32-bit values in a fixed order produce a 12-byte record. The domain type owns these choices."},{label:"Infer field order and widths from the runtime object",why:"Reflection or memory layout is not a stable format contract. The package does not infer schemas."},{label:"Use host-native byte order and leave the format undocumented",why:"A portable contract must make byte order explicit. Undocumented host assumptions are not compatibility."}]}]},
+{id:"pack",x:8.5,y:3.5,name:"PACK CHAMBER",kind:"pack",objective:"Pack the domain record into a deterministic byte sequence.",brief:"The real companion .NET proof uses Id 0x10203040, Health 87, and PositionX -12. Your choices now determine a concrete 12-byte representation.",steps:[{question:"How should the representation be created?",choices:[{label:"Write three explicit little-endian Int32 values into 12 bytes",correct:true,why:"Correct. The domain type writes the values in its declared order. The browser now generates the same golden byte sequence used by the .NET proof."},{label:"Copy the source object's reference into the stream",why:"A reference is not a portable representation. The source object itself does not cross the boundary."},{label:"Let the stream choose a schema and serialize every runtime field",why:"The stream transports bytes. It does not own domain semantics or choose a schema."}]}]},
+{id:"transit",x:5.5,y:5.5,name:"TRANSIT SHAFT",kind:"transit",objective:"Survive short reads—and reject a truncated record safely.",brief:"The receiving stream is allowed to return fewer bytes than requested. A correct fixed-width reader keeps reading until complete, then fails if the source ends too early.",steps:[{question:"The stream returns only 3 bytes for a 4-byte request. What should the reader do?",choices:[{label:"Continue reading until the destination is full",correct:true,why:"Correct. ReadExactly loops across short reads; one partial read is not necessarily end-of-stream."},{label:"Treat the first read as the complete field",why:"A read count reports how many bytes arrived, not whether the field is complete."},{label:"Pad the missing byte with zero",why:"Padding invents data and can silently change meaning."}]},{question:"Only 8 of the required 12 bytes arrive, then the stream ends. What is safe?",choices:[{label:"Throw EndOfStreamException; leave the target unchanged",correct:true,why:"Correct. Premature end is failure, not a partial value. The example decodes into locals and commits only after the complete record is available."},{label:"Pad the final four bytes and continue",why:"That silently fabricates a value the sender never transmitted."},{label:"Decode the available prefix into the target",why:"That risks partial mutation and corrupted domain state."}]}]},
+{id:"rebuild",x:8.5,y:5.5,name:"RECONSTRUCTION BAY",kind:"restore",objective:"Reconstruct a new object and verify semantic equality.",brief:"The receiver creates a new runtime instance from the byte representation. Object identity changes; the domain values should survive.",steps:[{question:"What proves that reconstruction succeeded?",choices:[{label:"A distinct object with matching Id, Health, and PositionX",correct:true,why:"Correct. The source and restored objects are different instances, while the selected semantic fields match."},{label:"The receiver has the same object reference as the sender",why:"A reference cannot cross this boundary. Requiring reference identity misunderstands serialization."},{label:"The byte count is 12, regardless of decoded values",why:"Length alone does not prove that the receiving contract reconstructed the intended meaning."}]}]},
+{id:"version",x:8.5,y:7.5,name:"COMPATIBILITY ARCHIVE",kind:"version",objective:"Choose an explicit response to a changed format version.",brief:"The next archive uses a changed field order. FSM_Serialization does not supply a universal schema registry or migration engine. Compatibility is a policy owned by the format/domain.",steps:[{question:"A reader encounters a format version it does not understand. What should happen?",choices:[{label:"Reject or dispatch through an explicitly supported version/migration policy",correct:true,why:"Correct. Version handling must be deliberate and tested by the format owner. The byte-stream primitive does not promise compatibility."},{label:"Assume the bytes are compatible because they are still bytes",why:"Bytes have no self-describing meaning. A changed layout can decode into plausible but incorrect values."},{label:"Silently reinterpret the fields using the newest layout",why:"That is an unverified migration and can corrupt meaning."}]}]},
+{id:"proof",x:2.5,y:7.5,name:"PROVING WALL",kind:"proof",objective:"Earn extraction by identifying real implementation evidence.",brief:"A beautiful browser scene is not proof that the .NET package works. Separate the teaching simulation from the package-backed test and executable consumer sample.",steps:[{question:"Which evidence supports the actual package behavior?",choices:[{label:"The .NET sample and xUnit proof at the exact source revision, plus its Package CI run",correct:true,why:"Correct. The sample and tests exercise IBinarySerializable, MemoryBinaryStream, exact golden bytes, distinct-object reconstruction, and truncated-input rejection."},{label:"The browser scene animation by itself",why:"The browser is an illustrative teaching simulation. It does not load or execute the .NET assembly."},{label:"A story or destination description",why:"Narrative establishes context; it is not engineering evidence."}]}]}
 ];
-const crew=[
-{x:2.5,y:1.5,label:"CREW COMMS",kind:"crew",done:false,act:0},
-{x:8.5,y:2.5,label:"SECURITY LOOP",kind:"security",done:false,act:1},
-{x:8.5,y:7.5,label:"VAULT LEDGER",kind:"vault",done:false,act:2}
-];
-const lines=[
-["THE FIXER","“Crew is in position. The old process is dying. We need the fields, not the furniture.”"],
-["THE GHOST","“Camera loop is mine. Your stream is clean. Don't confuse a clean transfer with permission to publish.”"],
-["THE ARCHITECT","“Ledger is open. Field order, widths, and byte order are the contract. The serializer won't invent them for you.”"]
-];
-let player={x:1.5,y:1.5,a:0.12},keys={},running=false,last=0,near=null,done=0,locked=false,arrivalTimer=0;
+const totalChecks=8;
+let player={x:1.5,y:1.5,a:.12},keys={},running=false,last=0,near=null,done=0,locked=false,arrivalTimer=0,active=null,score=0,errors=0;
+let state={payload:null,bytes:null,delivered:null,restored:null,truncatedRejected:false,versionPolicy:false};
+const keyIntents={KeyW:"heist.move.forward",KeyA:"heist.move.left",KeyS:"heist.move.backward",KeyD:"heist.move.right",ArrowLeft:"heist.look.left",ArrowRight:"heist.look.right"};
 const tile=(x,y)=>{const r=Math.floor(y),c=Math.floor(x);return !map[r]||map[r][c]!=="0"};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const keyIntents={KeyW:"heist.move.forward",KeyA:"heist.move.left",KeyS:"heist.move.backward",KeyD:"heist.move.right",ArrowLeft:"heist.look.left",ArrowRight:"heist.look.right"};
 function emitIntent(name){intent.textContent="BROWSER ADAPTER · SEMANTIC INTENT · "+name}
 function resize(){const d=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.floor(innerWidth*d);canvas.height=Math.floor(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
 function move(dx,dy){const nx=player.x+dx,ny=player.y+dy;if(!tile(nx,player.y))player.x=nx;if(!tile(player.x,ny))player.y=ny}
-function interact(){if(!near)return;const item=near;if(item.done)return;emitIntent(item.kind==="crew"?"heist.crew.briefing":item.kind==="security"?"heist.security.disable-loop":"heist.vault.recover-ledger");item.done=true;done++;status.textContent=['CREW LINK · SECURE','CAMERAS · LOOPED','VAULT · OPEN','PAYLOAD · RECOVERED'][done];speaker.textContent='COMMS · '+lines[item.act][0];radio.textContent=lines[item.act][1];
-if(item.kind==='crew'){phase.textContent='PHASE 01 · THE GHOST';objective.textContent='Blind the cameras. Keep the corridor quiet.'}
-if(item.kind==='security'){phase.textContent='PHASE 02 · THE VAULT';objective.textContent='Reach the ledger. Read the contract before you lift it.'}
-if(item.kind==='vault'){phase.textContent='PHASE 03 · EXTRACTION';objective.textContent='Payload secured. Reconstruct meaning on the far side.';setTimeout(()=>{running=false;document.exitPointerLock?.();debrief.classList.add('show')},1300)}
+function hex(bytes){return Array.from(bytes).map(b=>b.toString(16).padStart(2,'0').toUpperCase()).join(' ')}
+function packPayload(){const bytes=new Uint8Array(12),view=new DataView(bytes.buffer);view.setInt32(0,state.payload.id,true);view.setInt32(4,state.payload.health,true);view.setInt32(8,state.payload.positionX,true);state.bytes=bytes;return bytes}
+function readExactly(source,chunks){const target=new Uint8Array(12);let offset=0,read=0;while(offset<target.length){const requested=chunks[read++]??4;const count=Math.min(requested,source.length-offset);if(count<=0)throw new Error("EndOfStreamException");target.set(source.subarray(offset,offset+count),offset);offset+=count}return target}
+function applySuccess(station,stepIndex){
+if(station.id==="cargo")state.payload={id:0x10203040,health:87,positionX:-12};
+if(station.id==="pack"){packPayload();intent.textContent="PACKED 12 BYTES · "+hex(state.bytes)}
+if(station.id==="transit"&&stepIndex===0){state.delivered=readExactly(state.bytes,[3,1,4,4]);intent.textContent="READ EXACTLY · 3 + 1 + 4 + 4 BYTES"}
+if(station.id==="transit"&&stepIndex===1){try{readExactly(state.bytes.subarray(0,8),[3,1,4]);state.truncatedRejected=false}catch(e){state.truncatedRejected=e.message==="EndOfStreamException"}}
+if(station.id==="rebuild"){const view=new DataView(state.delivered.buffer,state.delivered.byteOffset,state.delivered.byteLength);state.restored={id:view.getInt32(0,true),health:view.getInt32(4,true),positionX:view.getInt32(8,true)};state.restoredIsNew=true}
+if(station.id==="version")state.versionPolicy=true;
 }
-function cast(){const w=innerWidth,h=innerHeight;ctx.fillStyle='#101b2b';ctx.fillRect(0,0,w,h/2);const sky=ctx.createLinearGradient(0,0,0,h/2);sky.addColorStop(0,'#07101d');sky.addColorStop(1,'#20394a');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h/2);const floor=ctx.createLinearGradient(0,h/2,0,h);floor.addColorStop(0,'#182432');floor.addColorStop(1,'#05080f');ctx.fillStyle=floor;ctx.fillRect(0,h/2,w,h/2);
+function updateHud(){
+const next=stations.find(s=>!s.done);
+if(next){phase.textContent="STAGE "+String(done+1).padStart(2,"0")+" / 07 · "+next.name;objective.textContent=next.objective}
+else{phase.textContent="ALL SYSTEMS VERIFIED";objective.textContent="Meaning recovered. Return to the proving wall."}
+status.textContent="MASTERY "+String(score).padStart(3,"0")+" / 800 · "+errors+" RETRIES";
+}
+function renderStation(station){
+const step=station.steps[station.stepIndex];
+terminalTitle.textContent=station.name;
+terminalCopy.textContent=station.brief;
+terminalQuestion.textContent="CHECK "+(station.stepIndex+1)+" / "+station.steps.length+" · "+step.question;
+terminalChoices.innerHTML="";
+terminalFeedback.textContent="";
+terminalFeedback.classList.remove("bad");
+terminalClose.textContent="Return to corridor";
+step.choices.forEach(choice=>{
+const button=document.createElement("button");button.type="button";button.className="choice";button.textContent=choice.label;
+button.addEventListener("click",()=>answer(station,choice));terminalChoices.appendChild(button)
+});
+const first=terminalChoices.querySelector("button");if(first)first.focus({preventScroll:true})
+}
+function openStation(station){
+if(!station||station.done||station.index>done)return;
+active=station;station.stepIndex=station.stepIndex||0;running=false;keys={};emitIntent("heist.station."+station.id);terminal.hidden=false;renderStation(station)
+}
+function answer(station,choice){
+if(!choice.correct){errors++;score=Math.max(0,score-25);terminalFeedback.textContent="NOT YET — "+choice.why;terminalFeedback.classList.add("bad");updateHud();return}
+score+=100;const stepIndex=station.stepIndex;applySuccess(station,stepIndex);terminalFeedback.classList.remove("bad");terminalFeedback.textContent="CHECK PASSED · "+choice.why;
+station.stepIndex++;
+if(station.stepIndex<station.steps.length){renderStation(station);return}
+station.done=true;done++;terminalQuestion.textContent="STAGE CLEAR · "+station.name;terminalChoices.innerHTML="";terminalFeedback.textContent="RECORDED · "+choice.why;updateHud();
+if(done===stations.length){terminalClose.textContent="View recovery report →";terminalClose.onclick=()=>{terminal.hidden=true;showDebrief()}}
+else{terminalClose.onclick=closeTerminal}
+}
+function closeTerminal(){terminal.hidden=true;active=null;terminalClose.onclick=null;canvas.focus({preventScroll:true});running=true;last=performance.now();requestAnimationFrame(update)}
+function showDebrief(){
+running=false;document.exitPointerLock?.();const same=state.restored&&state.restored.id===state.payload.id&&state.restored.health===state.payload.health&&state.restored.positionX===state.payload.positionX;
+debrief.innerHTML='<div class="report"><div class="stamp">EXTRACTION COMPLETE · DOMAIN MEANING PRESERVED</div><h2 id="debrief-title">THE OBJECT STAYED.<br>THE MEANING MADE IT.</h2><p>Your final score measures correct decisions, not speed. You crossed the boundary with a declared contract and reconstructed a distinct object.</p><p class="stamp">MASTERY '+score+' / 800 · '+errors+' RETRIES</p><p><b>Generated bytes:</b><br><code>'+hex(state.bytes||new Uint8Array())+'</code></p><ul><li>12-byte contract: three signed Int32 values, fixed order, little-endian.</li><li>Short reads completed across multiple reads; an 8-byte truncated prefix was rejected.</li><li>Receiving object is distinct: '+String(!!state.restoredIsNew)+' · semantic values preserved: '+String(!!same)+'.</li><li>Version compatibility remains an explicit domain policy, not a package guarantee.</li></ul><p><b>Evidence boundary:</b> this browser game is a deterministic teaching simulation. The companion .NET sample and xUnit fixture exercise the actual package contracts.</p><div class="actions"><button class="btn primary" id="again">Replay the expedition</button><a class="btn" href="../samples/SerializationHeist/Program.cs">Inspect .NET consumer proof</a><a class="btn" href="../TheSingularityWorkshop.FSM_Serialization.Tests/SerializationHeistProofTests.cs">Inspect package tests</a><a class="btn" href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/48450856618">Package CI · exact candidate</a></div></div>';
+debrief.classList.add("show");document.getElementById("again").addEventListener("click",resetGame)
+}
+function resetGame(){
+player={x:1.5,y:1.5,a:.12};keys={};running=false;last=0;near=null;done=0;score=0;errors=0;active=null;state={payload:null,bytes:null,delivered:null,restored:null,truncatedRejected:false,versionPolicy:false};
+stations.forEach(s=>{s.done=false;s.stepIndex=0});debrief.classList.remove("show");terminal.hidden=true;terminalClose.onclick=closeTerminal;phase.textContent="STAGE 01 / 07 · SOURCE CARGO";objective.textContent=stations[0].objective;status.textContent="MASTERY 000 / 800 · 0 RETRIES";intent.textContent="BROWSER ADAPTER · awaiting semantic interaction";speaker.textContent="COMMS · RECOVERY CONTROL";radio.textContent="“The source process is failing. Decide what deserves to survive.”";start()
+}
+function interact(){if(!near)return;if(near.index>done){emitIntent("heist.station.locked");return}openStation(near)}
+function cast(){
+const w=innerWidth,h=innerHeight;ctx.fillStyle="#101b2b";ctx.fillRect(0,0,w,h/2);const sky=ctx.createLinearGradient(0,0,0,h/2);sky.addColorStop(0,"#07101d");sky.addColorStop(1,"#20394a");ctx.fillStyle=sky;ctx.fillRect(0,0,w,h/2);const floor=ctx.createLinearGradient(0,h/2,0,h);floor.addColorStop(0,"#182432");floor.addColorStop(1,"#05080f");ctx.fillStyle=floor;ctx.fillRect(0,h/2,w,h/2);
 const strips=Math.ceil(w/2),zbuf=new Array(strips),fov=Math.PI/2.9;
 for(let i=0;i<strips;i++){const angle=player.a+(i/strips-.5)*fov,rx=Math.cos(angle),ry=Math.sin(angle);let d=0,hit=0,side=0;while(d<18&&!hit){d+=.025;const x=player.x+rx*d,y=player.y+ry*d;if(tile(x,y)){hit=1;side=(Math.floor(x)!==Math.floor(x-rx*.025))?1:0}}
-const corrected=d*Math.cos(angle-player.a);zbuf[i]=corrected;const wallH=Math.min(h*1.4,h/(corrected+.12)),top=h/2-wallH/2;const shade=Math.max(22,155-corrected*12-(side?26:0));ctx.fillStyle='rgb('+Math.floor(shade*.55)+','+Math.floor(shade*.82)+','+shade+')';ctx.fillRect(i*2,top,2,wallH);if(i%32===0){ctx.fillStyle='#b2e4ed22';ctx.fillRect(i*2,top,1,wallH)}}
-const sprites=crew.map(c=>({...c,d:dist(player,c)})).sort((a,b)=>b.d-a.d);
-for(const s of sprites){const dx=s.x-player.x,dy=s.y-player.y,angle=Math.atan2(dy,dx)-player.a;const norm=Math.atan2(Math.sin(angle),Math.cos(angle));if(Math.abs(norm)>fov*.62||s.d<.25)continue;const sx=(.5+norm/fov)*w,idx=Math.max(0,Math.min(strips-1,Math.floor(sx/2)));if(zbuf[idx]<s.d-.2)continue;const size=Math.min(h*.48,h/(s.d+.2)*.5),y=h/2+size*.18;ctx.save();ctx.translate(sx,y);const color=s.done?'#75dcae':s.kind==='vault'?'#efc66f':s.kind==='security'?'#70d9ef':'#c1a4ff';ctx.shadowColor=color;ctx.shadowBlur=22;ctx.fillStyle=color;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(0,-size*.4,size*.16,0,Math.PI*2);ctx.fill();ctx.fillRect(-size*.13,-size*.22,size*.26,size*.56);ctx.fillStyle='#07111c';ctx.globalAlpha=1;ctx.font='bold '+Math.max(8,size*.11)+'px ui-monospace';ctx.textAlign='center';ctx.fillText(s.done?'CLEARED':s.kind.toUpperCase(),0,size*.52);ctx.restore()}
+const corrected=d*Math.cos(angle-player.a);zbuf[i]=corrected;const wallH=Math.min(h*1.4,h/(corrected+.12)),top=h/2-wallH/2;const shade=Math.max(22,155-corrected*12-(side?26:0));ctx.fillStyle="rgb("+Math.floor(shade*.55)+","+Math.floor(shade*.82)+","+shade+")";ctx.fillRect(i*2,top,2,wallH);if(i%32===0){ctx.fillStyle="#b2e4ed22";ctx.fillRect(i*2,top,1,wallH)}}
+const sprites=stations.map(s=>({...s,d:dist(player,s)})).sort((a,b)=>b.d-a.d);
+for(const s of sprites){const dx=s.x-player.x,dy=s.y-player.y,angle=Math.atan2(dy,dx)-player.a,norm=Math.atan2(Math.sin(angle),Math.cos(angle));if(Math.abs(norm)>fov*.62||s.d<.25)continue;const sx=(.5+norm/fov)*w,idx=Math.max(0,Math.min(strips-1,Math.floor(sx/2)));if(zbuf[idx]<s.d-.2)continue;const size=Math.min(h*.48,h/(s.d+.2)*.5),y=h/2+size*.18,color=s.done?"#75dcae":s.index===done?"#efc66f":"#527187";ctx.save();ctx.translate(sx,y);ctx.shadowColor=color;ctx.shadowBlur=22;ctx.fillStyle=color;ctx.globalAlpha=s.index>done?.38:.95;ctx.beginPath();ctx.arc(0,-size*.4,size*.16,0,Math.PI*2);ctx.fill();ctx.fillRect(-size*.13,-size*.22,size*.26,size*.56);ctx.fillStyle="#07111c";ctx.globalAlpha=1;ctx.font="bold "+Math.max(8,size*.105)+"px ui-monospace";ctx.textAlign="center";ctx.fillText(s.done?"CLEAR":s.name.split(" ")[0],0,size*.52);ctx.restore()}
 }
-function update(t){if(!running)return;const dt=Math.min(.04,(t-last)/1000||0);last=t;const turn=(keys.ArrowLeft?-1:0)+(keys.ArrowRight?1:0);player.a+=turn*dt*1.8;const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),strafe=(keys.KeyD?1:0)-(keys.KeyA?1:0);if(forward||strafe){const speed=dt*2.35,dx=Math.cos(player.a)*forward*speed+Math.cos(player.a+Math.PI/2)*strafe*speed,dy=Math.sin(player.a)*forward*speed+Math.sin(player.a+Math.PI/2)*strafe*speed;move(dx,dy)}
-near=crew.filter(c=>!c.done&&dist(c,player)<1.25).sort((a,b)=>dist(a,player)-dist(b,player))[0]||null;prompt.textContent=near?'[ E ]  '+near.label+'  —  INTERACT':'';prompt.classList.toggle('show',!!near);cast();requestAnimationFrame(update)}
-function finishArrival(){if(!arrival.classList.contains('show'))return;clearTimeout(arrivalTimer);arrival.classList.remove('show');canvas.focus({preventScroll:true});phase.textContent='PHASE 00 · THE APPROACH';objective.textContent='Meet the crew. Stay off the cameras.';running=true;last=performance.now();requestAnimationFrame(update)}
-function start(){overlay.classList.add('hidden');emitIntent("heist.operation.enter");phase.textContent='ELEVATOR DESCENT · LEVEL 08';objective.textContent='Ninety seconds of blind coverage. Make them count.';speaker.textContent='COMMS · THE FIXER';radio.textContent='“Doors are sealed. Ghost has the cameras. Architect has the ledger. You have one clean pass.”';arrival.classList.add('show');document.getElementById('skipArrival').focus({preventScroll:true});running=false;canvas.requestPointerLock?.();const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;arrivalTimer=setTimeout(finishArrival,reducedMotion?0:2200)}
-document.getElementById('skipArrival').addEventListener('click',finishArrival);
-document.getElementById('start').addEventListener('click',start);
-document.getElementById('again').addEventListener('click',()=>{player={x:1.5,y:1.5,a:.12};crew.forEach(c=>c.done=false);done=0;phase.textContent='PHASE 00 · THE APPROACH';objective.textContent='Get inside. Leave no trace.';speaker.textContent='COMMS · THE FIXER';radio.textContent='“You are on the floor. We are in your ear. No heroics—just clean work.”';status.textContent='CREW LINK · SECURE';debrief.classList.remove('show');start()});
-document.addEventListener('keydown',e=>{keys[e.code]=true;if(keyIntents[e.code])emitIntent(keyIntents[e.code]);if(e.code==='KeyE')interact();if(e.code==='Escape'&&arrival.classList.contains('show'))finishArrival();if(e.code.startsWith('Arrow'))e.preventDefault()});
-document.addEventListener('keyup',e=>keys[e.code]=false);
-document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&running){player.a+=e.movementX*.0025;if(Math.abs(e.movementX)>1)emitIntent("heist.look.pointer")}});
-document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas});
-canvas.addEventListener('click',()=>{if(running&&!locked)canvas.requestPointerLock?.()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)keys={}});
+function update(t){
+if(!running)return;const dt=Math.min(.04,(t-last)/1000||0);last=t;const turn=(keys.ArrowLeft?-1:0)+(keys.ArrowRight?1:0);player.a+=turn*dt*1.8;const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),strafe=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+if(forward||strafe){const speed=dt*2.35,dx=Math.cos(player.a)*forward*speed+Math.cos(player.a+Math.PI/2)*strafe*speed,dy=Math.sin(player.a)*forward*speed+Math.sin(player.a+Math.PI/2)*strafe*speed;move(dx,dy)}
+near=stations.filter(s=>!s.done&&dist(s,player)<1.25).sort((a,b)=>dist(a,player)-dist(b,player))[0]||null;
+if(near){prompt.textContent=near.index>done?"LOCKED · COMPLETE PRIOR STAGE":"[ E ]  "+near.name+"  —  OPERATE"}else prompt.textContent="";
+prompt.classList.toggle("show",!!near);cast();requestAnimationFrame(update)
+}
+function finishArrival(){if(!arrival.classList.contains("show"))return;clearTimeout(arrivalTimer);arrival.classList.remove("show");canvas.focus({preventScroll:true});phase.textContent="STAGE 01 / 07 · SOURCE CARGO";objective.textContent=stations[0].objective;running=true;last=performance.now();requestAnimationFrame(update)}
+function start(){overlay.classList.add("hidden");emitIntent("heist.operation.enter");phase.textContent="ELEVATOR DESCENT · LEVEL 08";objective.textContent="Recover meaning before the source process disappears.";speaker.textContent="COMMS · RECOVERY CONTROL";radio.textContent="“The source process is failing. You have one recovery window. The object itself cannot cross.”";arrival.classList.add("show");document.getElementById("skipArrival").focus({preventScroll:true});running=false;canvas.requestPointerLock?.();const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;arrivalTimer=setTimeout(finishArrival,reducedMotion?0:2200)}
+document.getElementById("skipArrival").addEventListener("click",finishArrival);
+document.getElementById("start").addEventListener("click",start);
+terminalClose.addEventListener("click",()=>{if(done===stations.length)showDebrief();else closeTerminal()});
+document.addEventListener("keydown",e=>{
+if(terminal.hidden===false){if(e.code==="Escape"){closeTerminal();e.preventDefault();return}if(e.code==="Tab"){const focusable=Array.from(terminal.querySelectorAll("button:not([disabled])"));if(!focusable.length)return;const first=focusable[0],lastButton=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){lastButton.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===lastButton){first.focus();e.preventDefault()}}return}
+keys[e.code]=true;if(keyIntents[e.code])emitIntent(keyIntents[e.code]);if(e.code==="KeyE")interact();if(e.code==="Escape"&&arrival.classList.contains("show"))finishArrival();if(e.code.startsWith("Arrow"))e.preventDefault()
+});
+document.addEventListener("keyup",e=>keys[e.code]=false);
+document.addEventListener("mousemove",e=>{if(document.pointerLockElement===canvas&&running){player.a+=e.movementX*.0025;if(Math.abs(e.movementX)>1)emitIntent("heist.look.pointer")}});
+document.addEventListener("pointerlockchange",()=>{locked=document.pointerLockElement===canvas});
+canvas.addEventListener("click",()=>{if(running&&!locked)canvas.requestPointerLock?.()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)keys={}});
+stations.forEach((s,i)=>s.index=i);
+terminalClose.onclick=closeTerminal;
 })();
 </script>
 </body></html>
