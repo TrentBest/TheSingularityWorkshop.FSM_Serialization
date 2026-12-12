@@ -67,6 +67,17 @@ The FPS prototype uses a lightweight ray-cast environment and spatially placed s
 
 The FPS arrival transition is short, silent, skippable, and bypassed when the prefers-reduced-motion media query matches. The original non-FPS mission retains its separate silent, approximately 20-second five-beat cinematic with Skip/Replay/Escape and focus management. Keyboard navigation and visible focus are required; mouse look and pointer lock are optional. The original byte-crossing mission remains available as an alternate non-FPS route.
 
+## Current candidate validation
+
+Candidate revision: [c98ee013](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/commit/c98ee013ecbe3ece31e7aa3cd802f8cf733cec47) on `work/serialization-fps-heist` (45 commits ahead of `development`, 0 behind).
+
+- [Package CI #331](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/49025649141) passed Release restore/build, test suite, executable FSM_UserIO + FSM_Serialization consumer proof, coverage-threshold enforcement, package creation, and artifact uploads. NuGet publication was skipped.
+- [Pages Preview #55](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/49025649111) passed entry-point/local-link/accessibility/gameplay-token/JavaScript validation and uploaded an artifact-only preview (3,694,469 bytes; SHA-256 `6bb1161264212da0ecece7bf9ef37494627c7888186299a455961fc5e03c6ad0`; expires 2026-12-26).
+- [Sith Policy #178](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/49025642525) remains failed because the repository has five branches instead of exactly `development` and `master`: the two preserved experience-container review branches plus this FPS review branch. No branch was deleted.
+- The Pages artifact is **not a public deployment**. The StoryBuilder register still has the existing `serialization-heist` destination with readiness `partial`; its current canonical route points to the already-published repository root and its related route is the original byte-crossing mission. The new FPS expedition has not been published to that route.
+
+No merge, public Pages deployment, NuGet publication, release, master write, or branch deletion occurred.
+
 ## Acceptance gates
 
 1. The player can complete all seven stations end-to-end and replay the expedition.
