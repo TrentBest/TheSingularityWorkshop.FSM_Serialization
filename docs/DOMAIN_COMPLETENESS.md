@@ -18,6 +18,8 @@ That proves the mechanics of the boundary, including reusable exact reads, not t
 
 The right target is **complete responsibility coverage across the owning layers**, not maximal API surface inside FSM_Serialization.
 
+The review branch now contains a more substantial first-person teaching simulation: a seven-station expedition for semantic cargo selection, explicit format configuration, deterministic packing, short-read/truncation experiments, reconstruction into a distinct object, compatibility policy, and evidence inspection. Its browser-side DataView output is checked against the existing .NET sample's 12-byte golden record. This is presentation/learning work, **not a new package serializer, production FSM snapshot codec, or proof that the browser executes the .NET assembly**. The production FSM definition/blueprint, FSM_COS manifest, and runtime-snapshot format remain domain-owned gaps requiring concrete consumer contracts and independent evidence.
+
 A new review-branch consumer proof now composes the actual FSM_UserIO `SemanticIntent` carrier with FSM_Serialization at the application boundary. It demonstrates how an observation becomes an intent before a separate domain-owned record is packed. This is valuable integration evidence, but it does not close the still-missing production FSM definition/blueprint, manifest, or runtime-snapshot formats.
 
 ## Domain map
