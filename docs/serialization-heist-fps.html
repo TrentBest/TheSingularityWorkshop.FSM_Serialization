@@ -136,7 +136,7 @@ const step=station.steps[station.stepIndex];terminalQuestion.textContent="POLICY
 }
 function penalty(message){errors++;score=Math.max(0,score-25);terminalFeedback.textContent="NOT YET — "+message;terminalFeedback.classList.add("bad");updateHud()}
 function completeStation(station,message){
-station.done=true;done++;terminalQuestion.textContent="STAGE CLEAR · "+station.name;terminalChoices.innerHTML="";terminalFeedback.classList.remove("bad");terminalFeedback.textContent="RECORDED · "+message;terminalClose.hidden=false;terminalClose.textContent=done===stations.length?"View recovery report →":"Return to corridor";terminalClose.onclick=done===stations.length?()=>{terminal.hidden=true;showDebrief()}:closeTerminal;updateHud()
+station.done=true;done++;terminalQuestion.textContent="STAGE CLEAR · "+station.name;terminalChoices.innerHTML="";terminalFeedback.classList.remove("bad");terminalFeedback.textContent="RECORDED · "+message;terminalClose.hidden=false;terminalClose.textContent=done===stations.length?"View recovery report →":"Return to corridor";terminalClose.onclick=done===stations.length?()=>{terminal.hidden=true;showDebrief()}:closeTerminal;updateHud();terminalClose.focus({preventScroll:true})
 }
 function answer(station,choice){
 if(!choice.correct){penalty(choice.why);return}
@@ -176,7 +176,7 @@ document.getElementById("skipArrival").addEventListener("click",finishArrival);
 document.getElementById("start").addEventListener("click",start);
 
 document.addEventListener("keydown",e=>{
-if(terminal.hidden===false){if(e.code==="Escape"){closeTerminal();e.preventDefault();return}if(e.code==="Tab"){const focusable=Array.from(terminal.querySelectorAll("button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href]"));if(!focusable.length)return;const first=focusable[0],lastButton=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){lastButton.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===lastButton){first.focus();e.preventDefault()}}return}
+if(terminal.hidden===false){if(e.code==="Escape"){if(done===stations.length){terminal.hidden=true;showDebrief()}else closeTerminal();e.preventDefault();return}if(e.code==="Tab"){const focusable=Array.from(terminal.querySelectorAll("button:not([disabled]):not([hidden]),input:not([disabled]):not([hidden]),select:not([disabled]):not([hidden]),a[href]"));if(!focusable.length)return;const first=focusable[0],lastButton=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){lastButton.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===lastButton){first.focus();e.preventDefault()}}return}
 keys[e.code]=true;if(keyIntents[e.code])emitIntent(keyIntents[e.code]);if(e.code==="KeyE")interact();if(e.code==="Escape"&&arrival.classList.contains("show"))finishArrival();if(e.code.startsWith("Arrow"))e.preventDefault()
 });
 document.addEventListener("keyup",e=>keys[e.code]=false);
