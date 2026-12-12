@@ -1,110 +1,81 @@
-# The Serialization Heist — Experience Brief
+# The Serialization Heist — Playable Learning Expedition
 
-**Status:** First playable concept / domain-owned design draft  
-**Narrative coordination:** StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21)  
+**Status:** Interactive first-person learning prototype; shared narrative canon and final placement pending StoryBuilder review.  
+**Narrative coordination:** [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21)  
 **Domain work item:** [FSM_Serialization #13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/issues/13)  
-**Experience routes:** [First-person caper](serialization-heist-fps.html) · [Original mission](serialization-heist.html)
+**Implementation draft:** [PR #14](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/pull/14)  
+**Experience routes:** [First-person expedition](serialization-heist-fps.html) · [Original byte-crossing mission](serialization-heist.html)
 
-## The premise
+## Why this experience exists
 
-A valuable object must cross a boundary. Its process is shutting down; references, open handles, caches, and runtime identity cannot follow. The recovery engineer has one chance to preserve the information that matters.
+FSM_Serialization is the Workshop's explicit byte-representation boundary. A domain-owned type decides what its meaning is and how that meaning is represented; this package supplies the byte-oriented pack/unpack contracts and stream primitives.
 
-The visitor inspects the source object, decides what is meaningful, constructs its byte representation, transmits only bytes, and reconstructs a new object on the far side.
+The player is a recovery engineer inside a failing system. The original runtime object cannot cross the boundary. The visitor must inspect what matters, declare a format, create bytes, survive imperfect delivery, reconstruct a new object, and prove what happened.
 
-**The object does not travel. Its representation does.**
+**The object does not travel. Its representation does. The receiver reconstructs meaning by applying an explicit contract.**
 
-Bytes do not explain themselves. A reader recovers meaning only by applying a known representation contract.
+This is not a documentation page with a game skin. The player should learn by manipulating the payload and observing consequences.
 
-## StoryBuilder relationship
+## Seven-station game loop
 
-StoryBuilder owns the narrative wrapper: mission framing, scene progression, authored choices, character/voice, continuity, replayable campaign structure, and Workshop navigation.
+The first-person facility is a connected space with progressive station unlocks. WASD moves, arrow keys turn, optional mouse look is supported, and E operates a nearby station. Each station is a local instrument with a concrete task.
 
-FSM_Serialization owns technical truth: byte-stream contracts, Pack/Unpack behavior, exact-read semantics, examples, tests, and supported-guarantee boundaries. Serialization defines representation, not destination authority: successful packing, storage, transport, composition, or loading does not grant permission to publish into the parent Workshop namespace. Parent admission belongs to the Workshop Experience; child ecosystems retain authority over their own namespaces.
+1. **Source Cargo — inspect meaning.** Select the domain-owned fields `Id`, `Health`, and `PositionX`. Exclude the runtime object address, cache, and open stream. The exercise distinguishes a domain identifier from runtime object identity.
+2. **Format Workbench — author the contract.** Set field order, numeric width/signedness, and byte order. The example contract is three signed Int32 values in `Id → Health → PositionX` order, little-endian. Incorrect layouts are rejected; the system does not infer a schema.
+3. **Pack Chamber — create bytes.** Execute the declared layout against the example values `0x10203040`, `87`, and `-12`. The browser simulation generates the 12-byte golden sequence `40 30 20 10 57 00 00 00 F4 FF FF FF`, matching the companion .NET sample and xUnit fixture.
+4. **Transit Shaft — handle imperfect reads.** Run a sequence of short arrivals (`3 + 1 + 4 + 4`) and assemble the complete fixed-width record. Then inject an 8-byte prefix and observe the expected `EndOfStreamException`. Padding, guessing, and partial reconstruction are rejected.
+5. **Reconstruction Bay — recover meaning.** Decode into a new receiver object and compare the semantic values. The source and receiver must be different runtime instances while the domain fields match.
+6. **Compatibility Archive — make evolution explicit.** Choose an explicit reject/version-dispatch/migration policy for an unknown format. The package does not provide a universal schema registry or migration engine; this is a format-owner responsibility.
+7. **Proving Wall — distinguish presentation from evidence.** Inspect the runnable .NET consumer sample, package-backed xUnit test, and exact-candidate Package CI. The browser simulation is never represented as execution of the .NET assembly.
 
-This browser mission remains a **pedagogical simulation** of the package's documented principles. It uses browser byte primitives to make the mechanics visible; it is not executing the .NET package. A package-backed xUnit fixture now exercises the real .NET contracts in [SerializationHeistProofTests.cs](../TheSingularityWorkshop.FSM_Serialization.Tests/SerializationHeistProofTests.cs): exact golden bytes, reconstruction into a distinct object, and rejection of every truncated prefix without partial target mutation. The browser simulation and the .NET test are separate proof surfaces; neither is presented as the other.
+The expedition has eight scored checks across the seven stations. Correct actions build mastery; incorrect choices explain the consequence, incur a retry penalty, and allow the player to recover. The player can replay the full route.
 
+## What is real, and what is simulated
 
+The browser route is a deterministic teaching simulation using browser byte primitives. It implements the same example values, field order, widths, endianness, golden bytes, short-read scenario, truncation failure, and semantic comparison as the package-backed example. It does **not** load or execute the .NET assembly.
 
-## FSM_UserIO integration boundary
+The companion .NET consumer sample uses `IBinarySerializable`, `MemoryBinaryStream`, `BinaryPrimitives`, and the actual FSM_Serialization contracts. The xUnit proof checks the exact 12-byte golden representation, reconstruction into a distinct object, and rejection of every truncated prefix without partially mutating the target. Package CI builds and runs that sample and the test suite.
 
-The heist's browser surface receives device-specific observations (keyboard codes and pointer movement). Its small browser adapter maps those observations to application-owned semantic names such as `heist.move.forward`, `heist.crew.briefing`, `heist.security.disable-loop`, and `heist.vault.recover-ledger`. This is a presentation-side mapping for the browser prototype; it does not load the .NET assembly and is not itself the FSM_UserIO package.
+- [Runnable .NET consumer proof](../samples/SerializationHeist/Program.cs)
+- [Package-backed proof tests](../TheSingularityWorkshop.FSM_Serialization.Tests/SerializationHeistProofTests.cs)
+- [Domain inventory](SERIALIZATION_DOMAIN.md)
+- [Domain completeness review](DOMAIN_COMPLETENESS.md)
+- [Exact-candidate Package CI #321](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/48450856618)
 
-The package-backed consumer proof references the published `TheSingularityWorkshop.FSM_UserIO` `0.1.0-alpha.1` package and creates real `SemanticIntent` values from the same heist interaction vocabulary. The source adapter translates a physical/software observation; FSM_UserIO carries the semantic intent; the consuming application remains responsible for interpreting, validating, authorizing, and executing it. An intent is not permission.
+The primitive package currently provides:
+- `IBinaryPackable`, `IBinaryUnpackable`, and combined `IBinarySerializable`;
+- `IBinaryStream`, `MemoryBinaryStream`, and `StreamBinaryStream`;
+- `BinaryStreamExtensions.ReadExactly`, which loops across short reads and throws `EndOfStreamException` on premature end.
 
-FSM_UserIO remains outside the FSM_Serialization library's dependency graph. The sample composes both packages as a consumer: UserIO carries semantic interaction, while Serialization supplies the byte boundary for a separate domain-owned recovery record. The intent itself is not silently serialized as part of that record.
+It does not infer object graphs, choose domain semantics, impose a universal schema, own storage or transport, or promise arbitrary cross-version compatibility. The `.experience` container proposal and reader prototype remain separate review material, not a frozen public format.
 
-## Visitor arc
+## FSM_UserIO and the interaction boundary
 
-1. **Arrival — the disappearing object.** A process is going dark. The visitor must preserve meaning without carrying the original runtime object.
-2. **Cargo inspection — what deserves to survive?** Choose semantic fields; exclude caches, open streams, sockets, and object identity.
-3. **Format design — bytes need a grammar.** Define field order, widths, byte order, and encoding. The domain owner—not a generic serializer—owns these decisions.
-4. **Pack — turn meaning into a sequence.** Reveal offsets, widths, values, and hexadecimal bytes.
-5. **Transit — the boundary is not always kind.** Control how many bytes arrive. A truncated fixed-width read must fail safely; never pad or guess.
-6. **Reconstruction — a new object, preserved meaning.** Compare semantic invariants, not object reference identity.
-7. **Evolution — tomorrow's reader.** Distinguish semantic version, representation/format version, and dependency version. Compatibility is an explicit policy: strict rejection, version dispatch, migration, or a documented compatibility window.
-8. **Debrief — prove what happened.** Show chosen layout, simulated bytes, transfer completeness, reconstruction result, and links to source/tests/theory/evidence.
+The browser adapter maps device observations to application-owned semantic intent names. It is a browser-side illustration only. The package-backed consumer sample references the published FSM_UserIO `SemanticIntent` type and composes it with FSM_Serialization at the consumer layer: UserIO carries intent; Serialization handles a separate domain-owned recovery record. Neither package grants host authorization or execution permission, and FSM_Serialization does not depend on FSM_UserIO.
 
-## Game mechanics
+## StoryBuilder ownership and canon handoff
 
-- **Original mission arrival:** the non-FPS byte-crossing route begins with a silent, approximately 20-second five-beat cinematic: signal loss, runtime identity boundary, semantic selection, explicit byte contract, and recovery. It supports Skip, Replay, Escape-to-skip, focus management, and a reduced-motion presentation that shows all five beats without animation.
-- **FPS arrival:** The Quiet Byte uses a deliberately shorter Level 08 elevator transition (2.2 seconds at normal motion), with an explicit Skip control. When `prefers-reduced-motion` is enabled, the transition completes immediately and its shaft animation is suppressed. The skip control receives focus when the arrival opens, Escape also skips it, and focus returns to the mission canvas when it closes; the browser route has no audio dependency.
-- These are two distinct arrival treatments, not one shared five-beat cinematic contract. The FPS route's crew/dialogue remains local draft material pending StoryBuilder's narrative review.
-- Each scene unlocks after a meaningful decision or inspection.
-- Score rewards correct semantic selection, explicit layout, rejection of truncated data, and understanding of round-trip identity.
-- Replay lets visitors change byte order or deliberately damage the transfer.
-- Short reads, missing bytes, and compatibility mismatches are visible incidents with explanations—not arbitrary red X marks.
-- No trivia gate: visitors manipulate a representation and observe the result.
-- Keyboard operation, visible focus, reduced-motion support, readable contrast, and no audio dependency are required.
+StoryBuilder owns the shared-world premise, canonical characters and voices, scene/beat order, chronology, continuity, shared scene grammar, and final Workshop destination placement. FSM_Serialization owns the byte mechanics, deterministic teaching simulation, technical claims, package-backed examples/tests, and exact evidence.
 
-## Technical truth and scope
+The current facility, functional crew roles, and local dialogue are provisional implementation scaffolding—not canonical story records. StoryBuilder has been asked to turn the direction into an authored narrative brief and confirm the existing `serialization-heist` destination identity, scene beats, entrance/exit links, and relationship to the Performance Laboratory. No duplicate destination ID or route is being invented here.
 
-The repository currently provides:
-- IBinaryPackable, IBinaryUnpackable, and their combined IBinarySerializable capability;
-- IBinaryStream, MemoryBinaryStream, and StreamBinaryStream;
-- exact-read behavior that loops across short reads and throws EndOfStreamException when input ends early;
-- tests for byte fidelity, stream positioning, short reads, and disposal.
+The target is an explorable institution in the Workshop's systems wing: a player should understand why serialization exists by experiencing the loss of runtime identity, the discipline of explicit representation, the danger of incomplete input, and the recovery of domain meaning.
 
-The primitive package does **not** define a universal schema, infer object graphs, own storage or transport, choose application semantics, or provide a schema registry/migration engine. Determinism, canonicalization, compatibility, resource limits, and atomic reconstruction must be specified by the domain format owner where needed.
+## Presentation and accessibility
 
-The separate .experience container proposal and reader prototype remain review material, not a frozen public format contract. They are not prerequisites for this first mission.
+The FPS prototype uses a lightweight ray-cast environment and spatially placed stations. It is not a production 3D engine, a live Renderer/Visualize integration, or a GPU execution path. Those repositories may contribute only through real, owned contracts.
 
-## Ownership map
-
-- **StoryBuilder:** mission narrative, scenes, choices, voice, continuity, replay structure, Workshop navigation.
-- **FSM_Serialization:** byte-operation truth, domain examples, tests, implementation claims, technical evidence.
-- **FSM_UserIO:** semantic interaction carrier used by the consumer sample; it does not own browser events, heist policy, or execution.
-- **GUI / GUI.SVG / Renderer / Visualize:** possible later presentation tools only where a real model or interaction contract exists; no fake live telemetry.
-- **Host / storage / transport:** separate boundaries, not silently absorbed into serialization.
-
-The mission should become a destination in the Workshop's systems wing and connect naturally to the Performance Laboratory while retaining FSM_Serialization's distinct identity.
+The arrival transition is short, silent, skippable, and bypassed for reduced-motion preference. Keyboard navigation and visible focus are required; mouse look and pointer lock are optional. The original byte-crossing mission remains available as an alternate non-FPS route.
 
 ## Acceptance gates
 
-1. Browser mission completes end-to-end on desktop and mobile.
-2. Every displayed byte is generated from selected values and explicit layout.
-3. Truncated fixed-width input is rejected; partial data is never silently reconstructed.
-4. Round-trip comparison distinguishes semantic equality from object identity.
-5. Browser model is labelled illustrative and links to the real .NET implementation/tests.
-6. Keyboard navigation, reduced motion, and no-audio operation work.
-7. Pages build/deploy evidence is separate from package CI evidence.
-8. Map the scenes to StoryBuilder’s shared grammar: Threshold (arrival), Encounter (cargo and pack), Understanding (byte report and reconstruction), Experiment (byte order and damaged transit), Adaptation (developer field assignment), and Passage (Performance Laboratory / StoryBuilder Archive).\n9. StoryBuilder reviews scene grammar and destination placement before narrative canon is declared.
-
-
-## First-person caper direction — The Quiet Byte
-
-The next presentation layer is **The Quiet Byte**, a first-person infiltration caper. It borrows the ensemble rhythm of a coordinated heist: the Fixer manages comms and timing, the Ghost creates a security blind spot, and the Architect knows the byte grammar. The visitor begins with a cinematic elevator descent into Level 08, physically moves through the facility, interacts with each crew objective, and recovers the semantic ledger.
-
-The FPS route is an illustrative browser scene with a ray-cast environment, animated elevator descent, keyboard movement, mouse look, proximity prompts, crew dialogue, semantic-intent labels, and a mission debrief. It is not a live .NET package execution, a production 3D engine, or a GPU Renderer backend. Its architectural inspiration is explicit:
-- **Visualize:** authored environment composition and meaningful scene elements, without claiming production volumetric effects.
-- **Renderer:** observer-relative representation and staged detail/reveal, without claiming a concrete graphics API or GPU execution path.
-- **Dungeon / SingularityCity:** first-person spatial orientation, environmental storytelling, and a sense of entering a place rather than navigating a document.
-
-The original browser mission remains available as a detailed mechanics fallback. The FPS debrief links the visitor back to the package-backed .NET evidence. The story wrapper and shared campaign continuity remain StoryBuilder's responsibility; FSM_Serialization owns the technical truth of the byte boundary.
-
-Acceptance for this presentation:
-1. The visitor sees the short elevator descent, can skip it, and can move, turn, and interact using keyboard controls; reduced-motion preference bypasses the wait and animation, mouse look is optional, and pointer lock can be released.
-2. Crew dialogue advances only when the corresponding mission objective is completed.
-3. The scene does not claim the browser simulation is executing the .NET package.
-4. The debrief distinguishes the educational scene from the package-backed test proof.
-5. The original mission remains reachable as a non-FPS fallback.
-6. The browser adapter's semantic vocabulary matches the package-backed .NET consumer sample, while the actual `SemanticIntent` type is exercised in CI through the FSM_UserIO package.
+1. The player can complete all seven stations end-to-end and replay the expedition.
+2. Cargo selection and format configuration change the resulting exercise state.
+3. The browser generates the same golden bytes as the package-backed example.
+4. Short reads are assembled; truncated fixed-width input is rejected without fabricated bytes.
+5. Reconstruction creates a distinct object and checks semantic equality.
+6. Version compatibility is presented as an explicit domain policy, not a package feature.
+7. Every package behavior claim links to the actual .NET sample/tests and exact workflow evidence.
+8. The browser scene remains explicitly illustrative; no live .NET, production Renderer, or GPU execution is claimed.
+9. StoryBuilder reviews and authors shared canon and destination placement before the local draft is presented as canonical.
+10. Keyboard controls, focus, reduced motion, skippable arrival, and no-audio operation remain usable.
