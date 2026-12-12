@@ -57,7 +57,7 @@
 <div id="debrief" role="dialog" aria-modal="true" aria-labelledby="debrief-title"><div class="report"><div class="stamp">OPERATION COMPLETE · EVIDENCE SECURED</div><h2 id="debrief-title">The object stayed.<br>The meaning made it.</h2><p>You recovered the semantic payload without confusing it with the process that once held it.</p><ul><li>Domain meaning selected by the owner.</li><li>Representation contract made explicit.</li><li>Bytes transferred as bytes—not as an object reference.</li><li>Reconstruction belongs to the receiving domain.</li></ul><p><b>Actual package proof:</b> the .NET consumer sample uses FSM_UserIO SemanticIntent for application-owned interactions, then independently exercises FSM_Serialization golden bytes, reconstruction into a distinct object, and rejection of truncated input. The browser scene is a separate adapter-level illustration.</p><div class="actions"><button class="btn primary" id="again">Run the operation again</button><a class="btn" href="SERIALIZATION_HEIST_EXPERIENCE.md">Mission design & ownership</a><a class="btn" href="index.html">Systems chamber</a></div></div></div>
 <script>
 (()=>{
-const canvas=document.getElementById('world'),ctx=canvas.getContext('2d',{alpha:false});
+const canvas=document.getElementById('world'),gl=canvas.getContext('webgl',{alpha:false,antialias:true}),ctx=gl?null:canvas.getContext('2d',{alpha:false});
 const overlay=document.getElementById('overlay'),arrival=document.getElementById('arrival'),debrief=document.getElementById('debrief'),terminal=document.getElementById('terminal');
 const phase=document.getElementById('phase'),objective=document.getElementById('objective'),speaker=document.getElementById('speaker'),radio=document.getElementById('radio'),status=document.getElementById('status'),prompt=document.getElementById('prompt'),intent=document.getElementById('intent');
 const terminalTitle=document.getElementById('terminal-title'),terminalCopy=document.getElementById('terminal-copy'),terminalQuestion=document.getElementById('terminal-question'),terminalChoices=document.getElementById('terminal-choices'),terminalFeedback=document.getElementById('terminal-feedback'),terminalClose=document.getElementById('terminal-close');
@@ -74,11 +74,77 @@ const stations=[
 
 let player={x:1.5,y:1.5,a:.12},keys={},running=false,last=0,near=null,done=0,locked=false,arrivalTimer=0,active=null,score=0,errors=0;
 let state={payload:null,bytes:null,delivered:null,restored:null,truncatedRejected:false,versionPolicy:false};
+let worldBoxes=[],webglReady=false,webglProgram=null,cubePositionBuffer=null,cubeNormalBuffer=null,uModel=null,uView=null,uProjection=null,uColor=null,uEmissive=null,uCamera=null;
+
+const palette={wall:[.055,.14,.21],floor:[.025,.06,.08],ceiling:[.012,.026,.04],trim:[.11,.31,.39],cyan:[.08,.58,.72],gold:[.82,.52,.18],green:[.13,.62,.39],dark:[.018,.045,.065],locked:[.075,.16,.22]};
+const worldX=x=>(x-5.5)*2,worldZ=y=>(y-4.5)*2;
+function identity(){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1])}
+function model(x,y,z,sx,sy,sz){const m=identity();m[0]=sx;m[5]=sy;m[10]=sz;m[12]=x;m[13]=y;m[14]=z;return m}
+function perspective(fov,aspect,near,far){const f=1/Math.tan(fov/2),nf=1/(near-far),m=new Float32Array(16);m[0]=f/aspect;m[5]=f;m[10]=(far+near)*nf;m[11]=-1;m[14]=2*far*near*nf;return m}
+function normalize(v){const l=Math.hypot(...v)||1;return v.map(x=>x/l)}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function lookAt(eye,center,up){const z=normalize([eye[0]-center[0],eye[1]-center[1],eye[2]-center[2]]),x=normalize(cross(up,z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*eye[0]+x[1]*eye[1]+x[2]*eye[2]),-(y[0]*eye[0]+y[1]*eye[1]+y[2]*eye[2]),-(z[0]*eye[0]+z[1]*eye[1]+z[2]*eye[2]),1])}
+function compileShader(type,source){const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));return shader}
+function initWebGL(){
+if(!gl)return false;
+const vertex='attribute vec3 aPosition;attribute vec3 aNormal;uniform mat4 uModel;uniform mat4 uView;uniform mat4 uProjection;varying vec3 vNormal;varying vec3 vWorld;void main(){vec4 world=uModel*vec4(aPosition,1.0);vWorld=world.xyz;vNormal=mat3(uModel)*aNormal;gl_Position=uProjection*uView*world;}';
+const fragment='precision mediump float;uniform vec3 uColor;uniform vec3 uCamera;uniform float uEmissive;varying vec3 vNormal;varying vec3 vWorld;void main(){vec3 light=normalize(vec3(-0.42,0.82,0.36));float diffuse=max(dot(normalize(vNormal),light),0.0);float distanceToEye=length(uCamera-vWorld);float fog=smoothstep(13.0,28.0,distanceToEye);vec3 lit=uColor*(0.28+0.72*diffuse)+uColor*uEmissive;gl_FragColor=vec4(mix(lit,vec3(0.008,0.02,0.032),fog),1.0);}';
+webglProgram=gl.createProgram();gl.attachShader(webglProgram,compileShader(gl.VERTEX_SHADER,vertex));gl.attachShader(webglProgram,compileShader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(webglProgram);if(!gl.getProgramParameter(webglProgram,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(webglProgram));gl.useProgram(webglProgram);
+const positions=[],normals=[];
+const faces=[
+{v:[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]],n:[0,0,1]},
+{v:[[.5,-.5,-.5],[-.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5]],n:[0,0,-1]},
+{v:[[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5]],n:[-1,0,0]},
+{v:[[.5,-.5,.5],[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5]],n:[1,0,0]},
+{v:[[-.5,.5,.5],[.5,.5,.5],[.5,.5,-.5],[-.5,.5,-.5]],n:[0,1,0]},
+{v:[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5],[-.5,-.5,.5]],n:[0,-1,0]}
+];
+for(const face of faces)for(const i of [0,1,2,0,2,3]){positions.push(...face.v[i]);normals.push(...face.n)}
+cubePositionBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cubePositionBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(positions),gl.STATIC_DRAW);
+cubeNormalBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cubeNormalBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(normals),gl.STATIC_DRAW);
+const p=gl.getAttribLocation(webglProgram,"aPosition"),n=gl.getAttribLocation(webglProgram,"aNormal");
+gl.bindBuffer(gl.ARRAY_BUFFER,cubePositionBuffer);gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,3,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,cubeNormalBuffer);gl.enableVertexAttribArray(n);gl.vertexAttribPointer(n,3,gl.FLOAT,false,0,0);
+uModel=gl.getUniformLocation(webglProgram,"uModel");uView=gl.getUniformLocation(webglProgram,"uView");uProjection=gl.getUniformLocation(webglProgram,"uProjection");uColor=gl.getUniformLocation(webglProgram,"uColor");uEmissive=gl.getUniformLocation(webglProgram,"uEmissive");uCamera=gl.getUniformLocation(webglProgram,"uCamera");
+gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);webglReady=true;buildWorld();return true
+}
+function addWorldBox(x,y,z,sx,sy,sz,color,emissive=0){worldBoxes.push({x,y,z,sx,sy,sz,color,emissive})}
+function buildWorld(){
+worldBoxes=[];
+if(!webglReady)return;
+addWorldBox(0,-.14,0,24,.28,20,palette.floor);
+addWorldBox(0,3.18,0,24,.24,20,palette.ceiling);
+for(let row=0;row<map.length;row++)for(let col=0;col<map[row].length;col++){
+if(map[row][col]==="1"){const x=worldX(col+.5),z=worldZ(row+.5);addWorldBox(x,1.5,z,2,3,2,palette.wall);if(row%2===0)addWorldBox(x,2.65,z,1.35,.08,.06,palette.trim,.2)}
+else if((row+col)%3===0){const x=worldX(col+.5),z=worldZ(row+.5);addWorldBox(x,.012,z,1.45,.024,.025,palette.trim,.08)}
+}
+for(const station of stations){
+const x=worldX(station.x),z=worldZ(station.y),color=station.done?palette.green:station.index===done?palette.gold:palette.cyan;
+addWorldBox(x,.68,z,.78,1.36,.58,palette.dark);
+addWorldBox(x,1.43,z,.66,.5,.12,color,.42);
+addWorldBox(x,1.48,z-.075,.52,.3,.025,palette.locked,.12);
+addWorldBox(x,.08,z,.96,.16,.72,palette.trim,.08);
+addWorldBox(x,2.82,z,.82,.06,.34,color,.55);
+addWorldBox(x-.24,.92,z-.31,.06,.42,.05,color,.2);
+}
+for(let z=-7;z<=7;z+=4){addWorldBox(-11.35,2.55,z,.08,.08,.9,palette.cyan,.38);addWorldBox(11.35,2.55,z,.08,.08,.9,palette.cyan,.38)}
+addWorldBox(worldX(6),.8,worldZ(8.5),.8,1.6,.7,palette.dark);
+addWorldBox(worldX(6),1.72,worldZ(8.5),.65,.42,.12,palette.green,.4)
+}
+function renderWebGL(){
+if(!webglReady)return;
+const eye=[worldX(player.x),1.62,worldZ(player.y)],target=[eye[0]+Math.cos(player.a),eye[1]+Math.sin(player.a)*.12,eye[2]+Math.sin(player.a)];
+gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.006,.016,.026,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(webglProgram);
+gl.uniformMatrix4fv(uProjection,false,perspective(Math.PI/3,canvas.width/canvas.height,.1,70));gl.uniformMatrix4fv(uView,false,lookAt(eye,target,[0,1,0]));gl.uniform3fv(uCamera,new Float32Array(eye));
+gl.bindBuffer(gl.ARRAY_BUFFER,cubePositionBuffer);gl.vertexAttribPointer(gl.getAttribLocation(webglProgram,"aPosition"),3,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,cubeNormalBuffer);gl.vertexAttribPointer(gl.getAttribLocation(webglProgram,"aNormal"),3,gl.FLOAT,false,0,0);
+for(const box of worldBoxes){gl.uniformMatrix4fv(uModel,false,model(box.x,box.y,box.z,box.sx,box.sy,box.sz));gl.uniform3fv(uColor,new Float32Array(box.color));gl.uniform1f(uEmissive,box.emissive);gl.drawArrays(gl.TRIANGLES,0,36)}
+}
 const keyIntents={KeyW:"heist.move.forward",KeyA:"heist.move.left",KeyS:"heist.move.backward",KeyD:"heist.move.right",ArrowLeft:"heist.look.left",ArrowRight:"heist.look.right"};
 const tile=(x,y)=>{const r=Math.floor(y),c=Math.floor(x);return !map[r]||map[r][c]!=="0"};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function emitIntent(name){intent.textContent="BROWSER ADAPTER · SEMANTIC INTENT · "+name}
-function resize(){const d=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.floor(innerWidth*d);canvas.height=Math.floor(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}
+function resize(){const d=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.floor(innerWidth*d);canvas.height=Math.floor(innerHeight*d);if(gl)gl.viewport(0,0,canvas.width,canvas.height);else ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
 function move(dx,dy){const nx=player.x+dx,ny=player.y+dy;if(!tile(nx,player.y))player.x=nx;if(!tile(player.x,ny))player.y=ny}
 function hex(bytes){return Array.from(bytes).map(b=>b.toString(16).padStart(2,'0').toUpperCase()).join(' ')}
@@ -141,7 +207,7 @@ const step=station.steps[station.stepIndex];terminalQuestion.textContent="POLICY
 }
 function penalty(message){errors++;score=Math.max(0,score-25);terminalFeedback.textContent="NOT YET — "+message;terminalFeedback.classList.add("bad");updateHud()}
 function completeStation(station,message){
-station.done=true;done++;terminalQuestion.textContent="STAGE CLEAR · "+station.name;terminalChoices.innerHTML="";terminalFeedback.classList.remove("bad");terminalFeedback.textContent="RECORDED · "+message;terminalClose.hidden=false;terminalClose.textContent=done===stations.length?"View recovery report →":"Return to corridor";terminalClose.onclick=done===stations.length?()=>{terminal.hidden=true;showDebrief()}:closeTerminal;updateHud();terminalClose.focus({preventScroll:true})
+station.done=true;done++;buildWorld();terminalQuestion.textContent="STAGE CLEAR · "+station.name;terminalChoices.innerHTML="";terminalFeedback.classList.remove("bad");terminalFeedback.textContent="RECORDED · "+message;terminalClose.hidden=false;terminalClose.textContent=done===stations.length?"View recovery report →":"Return to corridor";terminalClose.onclick=done===stations.length?()=>{terminal.hidden=true;showDebrief()}:closeTerminal;updateHud();terminalClose.focus({preventScroll:true})
 }
 function answer(station,choice){
 if(!choice.correct){penalty(choice.why);return}
@@ -157,10 +223,10 @@ debrief.classList.add("show");document.getElementById("again").addEventListener(
 }
 function resetGame(){
 player={x:1.5,y:1.5,a:.12};keys={};running=false;last=0;near=null;done=0;score=0;errors=0;active=null;state={payload:null,bytes:null,delivered:null,restored:null,truncatedRejected:false,versionPolicy:false};
-stations.forEach(s=>{s.done=false;s.stepIndex=0;s.uiStep=0});debrief.classList.remove("show");terminal.hidden=true;terminalClose.onclick=closeTerminal;phase.textContent="STAGE 01 / 07 · SOURCE CARGO";objective.textContent=stations[0].objective;status.textContent="MASTERY 000 / 800 · 0 RETRIES";intent.textContent="BROWSER ADAPTER · awaiting semantic interaction";speaker.textContent="COMMS · RECOVERY CONTROL";radio.textContent="“The source process is failing. Decide what deserves to survive.”";start()
+stations.forEach(s=>{s.done=false;s.stepIndex=0;s.uiStep=0});buildWorld();debrief.classList.remove("show");terminal.hidden=true;terminalClose.onclick=closeTerminal;phase.textContent="STAGE 01 / 07 · SOURCE CARGO";objective.textContent=stations[0].objective;status.textContent="MASTERY 000 / 800 · 0 RETRIES";intent.textContent="BROWSER ADAPTER · awaiting semantic interaction";speaker.textContent="COMMS · RECOVERY CONTROL";radio.textContent="“The source process is failing. Decide what deserves to survive.”";start()
 }
 function interact(){if(!near)return;if(near.index>done){emitIntent("heist.station.locked");return}openStation(near)}
-function cast(){
+function cast2D(){
 const w=innerWidth,h=innerHeight;ctx.fillStyle="#101b2b";ctx.fillRect(0,0,w,h/2);const sky=ctx.createLinearGradient(0,0,0,h/2);sky.addColorStop(0,"#07101d");sky.addColorStop(1,"#20394a");ctx.fillStyle=sky;ctx.fillRect(0,0,w,h/2);const floor=ctx.createLinearGradient(0,h/2,0,h);floor.addColorStop(0,"#182432");floor.addColorStop(1,"#05080f");ctx.fillStyle=floor;ctx.fillRect(0,h/2,w,h/2);
 const strips=Math.ceil(w/2),zbuf=new Array(strips),fov=Math.PI/2.9;
 for(let i=0;i<strips;i++){const angle=player.a+(i/strips-.5)*fov,rx=Math.cos(angle),ry=Math.sin(angle);let d=0,hit=0,side=0;while(d<18&&!hit){d+=.025;const x=player.x+rx*d,y=player.y+ry*d;if(tile(x,y)){hit=1;side=(Math.floor(x)!==Math.floor(x-rx*.025))?1:0}}
@@ -168,6 +234,7 @@ const corrected=d*Math.cos(angle-player.a);zbuf[i]=corrected;const wallH=Math.mi
 const sprites=stations.map(s=>({...s,d:dist(player,s)})).sort((a,b)=>b.d-a.d);
 for(const s of sprites){const dx=s.x-player.x,dy=s.y-player.y,angle=Math.atan2(dy,dx)-player.a,norm=Math.atan2(Math.sin(angle),Math.cos(angle));if(Math.abs(norm)>fov*.62||s.d<.25)continue;const sx=(.5+norm/fov)*w,idx=Math.max(0,Math.min(strips-1,Math.floor(sx/2)));if(zbuf[idx]<s.d-.2)continue;const size=Math.min(h*.48,h/(s.d+.2)*.5),y=h/2+size*.18,color=s.done?"#75dcae":s.index===done?"#efc66f":"#527187";ctx.save();ctx.translate(sx,y);ctx.globalAlpha=(s.index>done?0.38:0.96);ctx.shadowColor=color;ctx.shadowBlur=26;ctx.fillStyle="#06121e";ctx.fillRect(-size*.22,-size*.52,size*.44,size*.84);ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,size*.018);ctx.strokeRect(-size*.22,-size*.52,size*.44,size*.84);ctx.fillStyle="#0c2636";ctx.fillRect(-size*.17,-size*.43,size*.34,size*.28);ctx.strokeStyle=color;ctx.strokeRect(-size*.17,-size*.43,size*.34,size*.28);ctx.fillStyle=color;ctx.fillRect(-size*.12,-size*.36,size*.24,size*.035);ctx.fillRect(-size*.12,-size*.28,size*.18,size*.025);ctx.fillRect(-size*.12,-size*.21,size*.21,size*.025);ctx.fillStyle="#07111c";ctx.fillRect(-size*.18,-size*.08,size*.36,size*.13);ctx.fillStyle=color;ctx.font="bold "+Math.max(7,size*.075)+"px ui-monospace";ctx.textAlign="center";ctx.fillText(s.done?"SEALED":s.index===done?"ACTIVE":"LOCKED",0,size*.005);ctx.fillStyle=color;ctx.fillRect(-size*.13,size*.12,size*.26,size*.025);ctx.font="bold "+Math.max(8,size*.09)+"px ui-monospace";ctx.fillText(s.name.split(" ")[0],0,size*.48);ctx.restore()}
 }
+function cast(){if(webglReady)renderWebGL();else cast2D()}
 function update(t){
 if(!running)return;const dt=Math.min(.04,(t-last)/1000||0);last=t;const turn=(keys.ArrowLeft?-1:0)+(keys.ArrowRight?1:0);player.a+=turn*dt*1.8;const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),strafe=(keys.KeyD?1:0)-(keys.KeyA?1:0);
 if(forward||strafe){const speed=dt*2.35,dx=Math.cos(player.a)*forward*speed+Math.cos(player.a+Math.PI/2)*strafe*speed,dy=Math.sin(player.a)*forward*speed+Math.sin(player.a+Math.PI/2)*strafe*speed;move(dx,dy)}
@@ -190,6 +257,7 @@ document.addEventListener("pointerlockchange",()=>{locked=document.pointerLockEl
 canvas.addEventListener("click",()=>{if(running&&!locked)canvas.requestPointerLock?.()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)keys={}});
 stations.forEach((s,i)=>s.index=i);
+initWebGL();
 terminalClose.onclick=closeTerminal;
 })();
 </script>
