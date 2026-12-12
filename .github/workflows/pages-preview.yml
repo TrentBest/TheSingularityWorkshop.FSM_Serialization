@@ -123,7 +123,7 @@ jobs:
           if "20-second five-beat cinematic" not in brief:
               raise SystemExit("Experience brief does not describe the implemented arrival sequence.")
           if "Seven-station game loop" not in brief or "same 12-byte golden sequence" not in brief or "prefers-reduced-motion" not in brief:
-              raise SystemExit("Experience brief does not distinguish both implemented arrival treatments.")
+              raise SystemExit("Experience brief must describe the seven-station game loop, golden bytes, and prefers-reduced-motion behavior.")
           print("Validated Pages entry points, local links, FPS station controls, cargo/format/byte/transit/reconstruction mechanics, accessibility markers, and JavaScript syntax.")
           PY
 
