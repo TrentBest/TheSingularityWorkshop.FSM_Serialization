@@ -65,7 +65,7 @@ The target is an explorable institution in the Workshop's systems wing: a player
 
 The FPS prototype uses a lightweight ray-cast environment and spatially placed stations. It is not a production 3D engine, a live Renderer/Visualize integration, or a GPU execution path. Those repositories may contribute only through real, owned contracts.
 
-The FPS arrival transition is short, silent, skippable, and bypassed for reduced-motion preference. The original non-FPS mission retains its separate silent, approximately 20-second five-beat cinematic with Skip/Replay/Escape and focus management. Keyboard navigation and visible focus are required; mouse look and pointer lock are optional. The original byte-crossing mission remains available as an alternate non-FPS route.
+The FPS arrival transition is short, silent, skippable, and bypassed when the prefers-reduced-motion media query matches. The original non-FPS mission retains its separate silent, approximately 20-second five-beat cinematic with Skip/Replay/Escape and focus management. Keyboard navigation and visible focus are required; mouse look and pointer lock are optional. The original byte-crossing mission remains available as an alternate non-FPS route.
 
 ## Acceptance gates
 
