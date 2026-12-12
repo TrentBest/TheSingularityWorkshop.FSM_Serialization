@@ -71,11 +71,11 @@ The FPS arrival transition is short, silent, skippable, and bypassed when the pr
 
 ## Current candidate validation
 
-Candidate revision: [02f70651](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/commit/02f70651e156ecd189efe63f848e07d70947bc42) on `work/serialization-fps-heist` (50 commits ahead of `development`, 0 behind).
+Candidate revision: [4169b81f](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/commit/4169b81f4c4ef7b799c442dc415d77ca5a00101e) on `work/serialization-fps-heist` (52 commits ahead of `development`, 0 behind).
 
-- [Package CI #336](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/49026313632) passed Release restore/build, test suite, executable FSM_UserIO + FSM_Serialization consumer proof, coverage-threshold enforcement, package creation, and artifact uploads. NuGet publication was skipped.
-- [Pages Preview #60](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/49026313570) passed entry-point/local-link/accessibility/gameplay-token/JavaScript validation and uploaded an artifact-only preview (3,695,653 bytes; SHA-256 `3544acd37c3cbb90106dfd665628c8903a4737dbdb015f16aa67c7a876744021`; expires 2026-12-26).
-- [Sith Policy #183](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/49026305861) remains failed because the repository has five branches instead of exactly `development` and `master`: the two preserved experience-container review branches plus this FPS review branch. No branch was deleted.
+- [Package CI #340](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/49027279536) passed Release restore/build, test suite, executable FSM_UserIO + FSM_Serialization consumer proof, coverage-threshold enforcement, package creation, and artifact uploads. NuGet publication was skipped.
+- [Pages Preview #64](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/49027279732) passed entry-point/local-link/accessibility/gameplay/WebGL-token/JavaScript validation and uploaded an artifact-only preview (3,698,636 bytes; SHA-256 `6b1ddcbab28f6637f9f421d1df5b6ef47f78fd5974f432e68c5c73a94daf21f6`; expires 2026-12-26).
+- [Sith Policy #188](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/49027276995) remains failed because the repository has five branches instead of exactly `development` and `master`: the two preserved experience-container review branches plus this FPS review branch. No branch was deleted.
 - The Pages artifact is **not a public deployment**. The StoryBuilder register still has the existing `serialization-heist` destination with readiness `partial`; its current canonical route points to the already-published repository root and its related route is the original byte-crossing mission. The new FPS expedition has not been published to that route.
 
 No merge, public Pages deployment, NuGet publication, release, master write, or branch deletion occurred.
