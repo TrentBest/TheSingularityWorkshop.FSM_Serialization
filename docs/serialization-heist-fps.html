@@ -137,7 +137,7 @@ gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.006,.016,.026,1);gl.c
 gl.uniformMatrix4fv(uProjection,false,perspective(Math.PI/3,canvas.width/canvas.height,.1,70));gl.uniformMatrix4fv(uView,false,lookAt(eye,target,[0,1,0]));gl.uniform3fv(uCamera,new Float32Array(eye));
 gl.bindBuffer(gl.ARRAY_BUFFER,cubePositionBuffer);gl.vertexAttribPointer(gl.getAttribLocation(webglProgram,"aPosition"),3,gl.FLOAT,false,0,0);
 gl.bindBuffer(gl.ARRAY_BUFFER,cubeNormalBuffer);gl.vertexAttribPointer(gl.getAttribLocation(webglProgram,"aNormal"),3,gl.FLOAT,false,0,0);
-for(const box of worldBoxes){const beacon=box.role==="source-beacon",pulse=.55+.45*Math.sin(performance.now()*.006),color=beacon&&stations[0].done?palette.green:beacon?palette.red:box.color;gl.uniformMatrix4fv(uModel,false,model(box.x,box.y,box.z,box.sx,box.sy,box.sz));gl.uniform3fv(uColor,new Float32Array(color));gl.uniform1f(uEmissive,beacon?(stations[0].done?.65:.2+pulse*.75):box.emissive);gl.drawArrays(gl.TRIANGLES,0,36)}
+for(const box of worldBoxes){const beacon=box.role==="source-beacon",pulse=.55+.45*Math.sin(performance.now()*.006),color=beacon&&stations[0].done?palette.green:beacon?palette.red:box.color;gl.uniformMatrix4fv(uModel,false,model(box.x,box.y,box.z,box.sx,box.sy,box.sz));gl.uniform3fv(uColor,new Float32Array(color));gl.uniform1f(uEmissive,beacon?(stations[0].done ? .65 : .2+pulse*.75):box.emissive);gl.drawArrays(gl.TRIANGLES,0,36)}
 }
 const keyIntents={KeyW:"heist.move.forward",KeyA:"heist.move.left",KeyS:"heist.move.backward",KeyD:"heist.move.right",ArrowLeft:"heist.look.left",ArrowRight:"heist.look.right"};
 const tile=(x,y)=>{const r=Math.floor(y),c=Math.floor(x);return !map[r]||map[r][c]!=="0"};
