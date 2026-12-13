@@ -127,7 +127,8 @@ addWorldBox(x,.08,z,.96,.16,.72,palette.trim,.08);
 addWorldBox(x,2.82,z,.82,.06,.34,color,.55);
 addWorldBox(x-.24,.92,z-.31,.06,.42,.05,color,.2);
 }
-const source=stations[0],sourceX=worldX(source.x)+.54,sourceZ=worldZ(source.y);\naddWorldBox(sourceX,1.78,sourceZ,.12,.72,.12,palette.red,.22);\naddWorldBox(sourceX,2.24,sourceZ,.3,.3,.3,palette.red,.7,"source-beacon");\naddWorldBox(sourceX,2.45,sourceZ,.42,.06,.42,palette.red,.18);\nfor(let z=-7;z<=7;z+=4){addWorldBox(-10.0,2.55,z,.08,.08,.9,palette.cyan,.38);addWorldBox(10.0,2.55,z,.08,.08,.9,palette.cyan,.38)}
+const source=stations[0],sourceX=worldX(source.x)+.54,sourceZ=worldZ(source.y);
+addWorldBox(sourceX,1.78,sourceZ,.12,.72,.12,palette.red,.22);\naddWorldBox(sourceX,2.24,sourceZ,.3,.3,.3,palette.red,.7,"source-beacon");\naddWorldBox(sourceX,2.45,sourceZ,.42,.06,.42,palette.red,.18);\nfor(let z=-7;z<=7;z+=4){addWorldBox(-10.0,2.55,z,.08,.08,.9,palette.cyan,.38);addWorldBox(10.0,2.55,z,.08,.08,.9,palette.cyan,.38)}
 
 }
 function renderWebGL(){
