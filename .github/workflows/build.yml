@@ -40,8 +40,8 @@ jobs:
           --collect:"XPlat Code Coverage;Format=cobertura"
           --results-directory ./TestResults
           --logger "trx;LogFileName=testresults.trx"
-      - name: Run executable Serialization Heist proof
-        run: dotnet run --project samples/SerializationHeist/SerializationHeist.csproj --configuration Release --no-build
+      - name: Run executable FSM_UserIO + Serialization integration proof
+        run: dotnet run --project samples/SerializationHeist/SerializationHeist.csproj --configuration Release
       - name: Prepare coverage report
         shell: bash
         run: |
