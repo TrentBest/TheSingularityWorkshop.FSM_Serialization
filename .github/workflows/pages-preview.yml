@@ -90,7 +90,7 @@ jobs:
                   if missing:
                       raise SystemExit("Missing FPS mission controls: " + ", ".join(sorted(missing)))
                   html = page.read_text(encoding="utf-8")
-                  for token in ("requestPointerLock", "pointerlockchange", "KeyW", "KeyE", "heist.move.forward", "heist.station.", "BROWSER ADAPTER", "ELEVATOR DESCENT", "shaftDrop", "skipArrival", "reducedMotion?0:2200", 'getElementById("skipArrival").focus({preventScroll:true})', "canvas.focus({preventScroll:true})", 'role="dialog" aria-modal="true"', "EndOfStreamException", "function packPayload", "setInt32", "readExactly", "getInt32", "MASTERY", "STAGE 01 / 07", "contract-order", "contract-width", "contract-endian", "version-policy", "ObjectAddress", "OpenStream", "state.payload", "state.delivered", "state.restored", "truncatedRejected", "Pack complete. Offsets:", "getContext('webgl'", "function renderWebGL", "function buildWorld", "gl.drawArrays", "perspective(Math.PI/3", "prefers-reduced-motion:reduce"):
+                  for token in ("requestPointerLock", "pointerlockchange", "KeyW", "KeyE", "heist.move.forward", "heist.station.", "BROWSER ADAPTER", "ELEVATOR DESCENT", "shaftDrop", "skipArrival", "reducedMotion?0:2200", 'getElementById("skipArrival").focus({preventScroll:true})', "canvas.focus({preventScroll:true})", 'role="dialog" aria-modal="true"', "EndOfStreamException", "function packPayload", "setInt32", "readExactly", "getInt32", "MASTERY", "STAGE 01 / 07", "contract-order", "contract-width", "contract-endian", "version-policy", "ObjectAddress", "OpenStream", "state.payload", "state.delivered", "state.restored", "truncatedRejected", "Pack complete. Offsets:", "getContext('webgl'", "function renderWebGL", "function buildWorld", "source-beacon", "performance.now()*.006", "palette.red", "palette.green", "gl.drawArrays", "perspective(Math.PI/3", "prefers-reduced-motion:reduce"):
                       if token not in html:
                           raise SystemExit(f"FPS interaction/accessibility contract missing: {token}")
                   if not parser.scripts:
@@ -122,9 +122,9 @@ jobs:
           brief = (root / "SERIALIZATION_HEIST_EXPERIENCE.md").read_text(encoding="utf-8")
           if "20-second five-beat cinematic" not in brief:
               raise SystemExit("Experience brief does not describe the implemented arrival sequence.")
-          if "Seven-station game loop" not in brief or "12-byte golden sequence" not in brief or "prefers-reduced-motion" not in brief:
+          if "Seven-station game loop" not in brief or "12-byte golden sequence" not in brief or "prefers-reduced-motion" not in brief or "physical, pulsing red process beacon" not in brief:
               raise SystemExit("Experience brief must describe the seven-station game loop, golden bytes, and prefers-reduced-motion behavior.")
-          print("Validated Pages entry points, local links, FPS station controls, cargo/format/byte/transit/reconstruction mechanics, accessibility markers, and JavaScript syntax.")
+          print("Validated Pages entry points, local links, FPS station controls, cargo/format/byte/transit/reconstruction mechanics, live-source recovery beacon feedback, accessibility markers, and JavaScript syntax.")
           PY
 
       - name: Upload review artifact (no deployment)
