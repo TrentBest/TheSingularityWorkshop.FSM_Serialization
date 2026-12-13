@@ -76,7 +76,7 @@ let player={x:1.5,y:1.5,a:.12},keys={},running=false,last=0,near=null,done=0,loc
 let state={payload:null,bytes:null,delivered:null,restored:null,truncatedRejected:false,versionPolicy:false};
 let worldBoxes=[],webglReady=false,webglProgram=null,cubePositionBuffer=null,cubeNormalBuffer=null,uModel=null,uView=null,uProjection=null,uColor=null,uEmissive=null,uCamera=null;
 
-const palette={wall:[.055,.14,.21],floor:[.025,.06,.08],ceiling:[.012,.026,.04],trim:[.11,.31,.39],cyan:[.08,.58,.72],gold:[.82,.52,.18],green:[.13,.62,.39],dark:[.018,.045,.065],locked:[.075,.16,.22]};
+const palette={wall:[.055,.14,.21],floor:[.025,.06,.08],ceiling:[.012,.026,.04],trim:[.11,.31,.39],cyan:[.08,.58,.72],gold:[.82,.52,.18],green:[.13,.62,.39],red:[.85,.045,.025],dark:[.018,.045,.065],locked:[.075,.16,.22]};
 const worldX=x=>(x-5.5)*2,worldZ=y=>(y-4.5)*2;
 function identity(){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1])}
 function model(x,y,z,sx,sy,sz){const m=identity();m[0]=sx;m[5]=sy;m[10]=sz;m[12]=x;m[13]=y;m[14]=z;return m}
@@ -108,7 +108,7 @@ gl.bindBuffer(gl.ARRAY_BUFFER,cubeNormalBuffer);gl.enableVertexAttribArray(n);gl
 uModel=gl.getUniformLocation(webglProgram,"uModel");uView=gl.getUniformLocation(webglProgram,"uView");uProjection=gl.getUniformLocation(webglProgram,"uProjection");uColor=gl.getUniformLocation(webglProgram,"uColor");uEmissive=gl.getUniformLocation(webglProgram,"uEmissive");uCamera=gl.getUniformLocation(webglProgram,"uCamera");
 gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);webglReady=true;buildWorld();return true
 }
-function addWorldBox(x,y,z,sx,sy,sz,color,emissive=0){worldBoxes.push({x,y,z,sx,sy,sz,color,emissive})}
+function addWorldBox(x,y,z,sx,sy,sz,color,emissive=0,role=null){worldBoxes.push({x,y,z,sx,sy,sz,color,emissive,role})}
 function buildWorld(){
 worldBoxes=[];
 if(!webglReady)return;
@@ -127,7 +127,7 @@ addWorldBox(x,.08,z,.96,.16,.72,palette.trim,.08);
 addWorldBox(x,2.82,z,.82,.06,.34,color,.55);
 addWorldBox(x-.24,.92,z-.31,.06,.42,.05,color,.2);
 }
-for(let z=-7;z<=7;z+=4){addWorldBox(-10.0,2.55,z,.08,.08,.9,palette.cyan,.38);addWorldBox(10.0,2.55,z,.08,.08,.9,palette.cyan,.38)}
+const source=stations[0],sourceX=worldX(source.x)+.54,sourceZ=worldZ(source.y);\naddWorldBox(sourceX,1.78,sourceZ,.12,.72,.12,palette.red,.22);\naddWorldBox(sourceX,2.24,sourceZ,.3,.3,.3,palette.red,.7,"source-beacon");\naddWorldBox(sourceX,2.45,sourceZ,.42,.06,.42,palette.red,.18);\nfor(let z=-7;z<=7;z+=4){addWorldBox(-10.0,2.55,z,.08,.08,.9,palette.cyan,.38);addWorldBox(10.0,2.55,z,.08,.08,.9,palette.cyan,.38)}
 
 }
 function renderWebGL(){
@@ -137,7 +137,7 @@ gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.006,.016,.026,1);gl.c
 gl.uniformMatrix4fv(uProjection,false,perspective(Math.PI/3,canvas.width/canvas.height,.1,70));gl.uniformMatrix4fv(uView,false,lookAt(eye,target,[0,1,0]));gl.uniform3fv(uCamera,new Float32Array(eye));
 gl.bindBuffer(gl.ARRAY_BUFFER,cubePositionBuffer);gl.vertexAttribPointer(gl.getAttribLocation(webglProgram,"aPosition"),3,gl.FLOAT,false,0,0);
 gl.bindBuffer(gl.ARRAY_BUFFER,cubeNormalBuffer);gl.vertexAttribPointer(gl.getAttribLocation(webglProgram,"aNormal"),3,gl.FLOAT,false,0,0);
-for(const box of worldBoxes){gl.uniformMatrix4fv(uModel,false,model(box.x,box.y,box.z,box.sx,box.sy,box.sz));gl.uniform3fv(uColor,new Float32Array(box.color));gl.uniform1f(uEmissive,box.emissive);gl.drawArrays(gl.TRIANGLES,0,36)}
+for(const box of worldBoxes){const beacon=box.role==="source-beacon",pulse=.55+.45*Math.sin(performance.now()*.006),color=beacon&&stations[0].done?palette.green:beacon?palette.red:box.color;gl.uniformMatrix4fv(uModel,false,model(box.x,box.y,box.z,box.sx,box.sy,box.sz));gl.uniform3fv(uColor,new Float32Array(color));gl.uniform1f(uEmissive,beacon?(stations[0].done?.65:.2+pulse*.75):box.emissive);gl.drawArrays(gl.TRIANGLES,0,36)}
 }
 const keyIntents={KeyW:"heist.move.forward",KeyA:"heist.move.left",KeyS:"heist.move.backward",KeyD:"heist.move.right",ArrowLeft:"heist.look.left",ArrowRight:"heist.look.right"};
 const tile=(x,y)=>{const r=Math.floor(y),c=Math.floor(x);return !map[r]||map[r][c]!=="0"};
@@ -231,7 +231,7 @@ const strips=Math.ceil(w/2),zbuf=new Array(strips),fov=Math.PI/2.9;
 for(let i=0;i<strips;i++){const angle=player.a+(i/strips-.5)*fov,rx=Math.cos(angle),ry=Math.sin(angle);let d=0,hit=0,side=0;while(d<18&&!hit){d+=.025;const x=player.x+rx*d,y=player.y+ry*d;if(tile(x,y)){hit=1;side=(Math.floor(x)!==Math.floor(x-rx*.025))?1:0}}
 const corrected=d*Math.cos(angle-player.a);zbuf[i]=corrected;const wallH=Math.min(h*1.4,h/(corrected+.12)),top=h/2-wallH/2;const shade=Math.max(22,155-corrected*12-(side?26:0));ctx.fillStyle="rgb("+Math.floor(shade*.55)+","+Math.floor(shade*.82)+","+shade+")";ctx.fillRect(i*2,top,2,wallH);if(i%32===0){ctx.fillStyle="#b2e4ed22";ctx.fillRect(i*2,top,1,wallH)}}
 const sprites=stations.map(s=>({...s,d:dist(player,s)})).sort((a,b)=>b.d-a.d);
-for(const s of sprites){const dx=s.x-player.x,dy=s.y-player.y,angle=Math.atan2(dy,dx)-player.a,norm=Math.atan2(Math.sin(angle),Math.cos(angle));if(Math.abs(norm)>fov*.62||s.d<.25)continue;const sx=(.5+norm/fov)*w,idx=Math.max(0,Math.min(strips-1,Math.floor(sx/2)));if(zbuf[idx]<s.d-.2)continue;const size=Math.min(h*.48,h/(s.d+.2)*.5),y=h/2+size*.18,color=s.done?"#75dcae":s.index===done?"#efc66f":"#527187";ctx.save();ctx.translate(sx,y);ctx.globalAlpha=(s.index>done?0.38:0.96);ctx.shadowColor=color;ctx.shadowBlur=26;ctx.fillStyle="#06121e";ctx.fillRect(-size*.22,-size*.52,size*.44,size*.84);ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,size*.018);ctx.strokeRect(-size*.22,-size*.52,size*.44,size*.84);ctx.fillStyle="#0c2636";ctx.fillRect(-size*.17,-size*.43,size*.34,size*.28);ctx.strokeStyle=color;ctx.strokeRect(-size*.17,-size*.43,size*.34,size*.28);ctx.fillStyle=color;ctx.fillRect(-size*.12,-size*.36,size*.24,size*.035);ctx.fillRect(-size*.12,-size*.28,size*.18,size*.025);ctx.fillRect(-size*.12,-size*.21,size*.21,size*.025);ctx.fillStyle="#07111c";ctx.fillRect(-size*.18,-size*.08,size*.36,size*.13);ctx.fillStyle=color;ctx.font="bold "+Math.max(7,size*.075)+"px ui-monospace";ctx.textAlign="center";ctx.fillText(s.done?"SEALED":s.index===done?"ACTIVE":"LOCKED",0,size*.005);ctx.fillStyle=color;ctx.fillRect(-size*.13,size*.12,size*.26,size*.025);ctx.font="bold "+Math.max(8,size*.09)+"px ui-monospace";ctx.fillText(s.name.split(" ")[0],0,size*.48);ctx.restore()}
+for(const s of sprites){const dx=s.x-player.x,dy=s.y-player.y,angle=Math.atan2(dy,dx)-player.a,norm=Math.atan2(Math.sin(angle),Math.cos(angle));if(Math.abs(norm)>fov*.62||s.d<.25)continue;const sx=(.5+norm/fov)*w,idx=Math.max(0,Math.min(strips-1,Math.floor(sx/2)));if(zbuf[idx]<s.d-.2)continue;const size=Math.min(h*.48,h/(s.d+.2)*.5),y=h/2+size*.18,color=s.done?"#75dcae":s.id==="cargo"?"#ff6258":s.index===done?"#efc66f":"#527187";ctx.save();ctx.translate(sx,y);ctx.globalAlpha=(s.index>done?0.38:0.96);ctx.shadowColor=color;ctx.shadowBlur=26;ctx.fillStyle="#06121e";ctx.fillRect(-size*.22,-size*.52,size*.44,size*.84);ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,size*.018);ctx.strokeRect(-size*.22,-size*.52,size*.44,size*.84);ctx.fillStyle="#0c2636";ctx.fillRect(-size*.17,-size*.43,size*.34,size*.28);ctx.strokeStyle=color;ctx.strokeRect(-size*.17,-size*.43,size*.34,size*.28);ctx.fillStyle=color;ctx.fillRect(-size*.12,-size*.36,size*.24,size*.035);ctx.fillRect(-size*.12,-size*.28,size*.18,size*.025);ctx.fillRect(-size*.12,-size*.21,size*.21,size*.025);ctx.fillStyle="#07111c";ctx.fillRect(-size*.18,-size*.08,size*.36,size*.13);ctx.fillStyle=color;ctx.font="bold "+Math.max(7,size*.075)+"px ui-monospace";ctx.textAlign="center";ctx.fillText(s.done?"SEALED":s.index===done?"ACTIVE":"LOCKED",0,size*.005);ctx.fillStyle=color;ctx.fillRect(-size*.13,size*.12,size*.26,size*.025);ctx.font="bold "+Math.max(8,size*.09)+"px ui-monospace";ctx.fillText(s.name.split(" ")[0],0,size*.48);ctx.restore()}
 }
 function cast(){if(webglReady)renderWebGL();else cast2D()}
 function update(t){
