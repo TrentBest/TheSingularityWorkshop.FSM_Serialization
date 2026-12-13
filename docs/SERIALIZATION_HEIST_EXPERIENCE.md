@@ -18,6 +18,8 @@ This is not a documentation page with a game skin. The player should learn by ma
 
 ## Seven-station game loop
 
+The opening Source Cargo console is marked by a physical, pulsing red process beacon. It remains in an unstable alarm state while the source record is at risk, then changes to a steady recovery-green signal when the semantic cargo is sealed. This feedback is presentation state in the browser teaching scene; it does not represent a live package/runtime health monitor.
+
 The first-person facility is a connected space with progressive station unlocks. WASD moves, arrow keys turn, optional mouse look is supported, and E operates a nearby station. Each station is a local instrument with a concrete task.
 
 1. **Source Cargo — inspect meaning.** Select the domain-owned fields `Id`, `Health`, and `PositionX`. Exclude the runtime object address, cache, and open stream. The exercise distinguishes a domain identifier from runtime object identity.
