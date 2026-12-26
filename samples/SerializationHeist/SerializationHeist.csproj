@@ -7,5 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\\..\\TheSingularityWorkshop.FSM_Serialization.csproj" />
+    <PackageReference Include="TheSingularityWorkshop.FSM_UserIO" Version="0.1.0-alpha.1" />
   </ItemGroup>
 </Project>

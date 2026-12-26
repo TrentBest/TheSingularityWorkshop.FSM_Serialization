@@ -38,6 +38,7 @@ The primitive package should stay small. It should not acquire a generic schema 
 | L4 — Abuse/resource safety | Oversized lengths, excessive counts/depth, invalid tags, adversarial inputs, bounded allocation/work | Parser/format owner | Fuzz/property tests, resource assertions, safe rejection |
 | L5 — Performance | Throughput, latency distributions, allocations, bytes copied, peak memory, payload scaling | Benchmark owner | Reproducible BenchmarkDotNet or workload harness results |
 | L6 — Integration | Storage/transport wrapper, cancellation, failures, partial writes, retry boundaries, snapshot consistency | Higher-level integration | End-to-end tests with a stated failure model |
+| L7 — Semantic interaction handoff | Translate source observations into application-owned intents; keep policy/authorization/execution outside the carrier | Consuming surface adapter + FSM_UserIO | Executable consumer sample using the actual `SemanticIntent` package type; assert the application-owned intent vocabulary |
 
 ## Immediate package tests
 
@@ -53,7 +54,11 @@ The existing suite and current development additions target observable behavior 
 - truncation at every prefix length for the example Int32;
 - round-trip semantics.
 
-These are contract tests, not proof that a universal FSM format exists. The current suite's latest count and coverage must always be read from a successful CI artifact; never infer it from this list alone.
+These are contract tests, not proof that a universal FSM format exists. The solution also builds and runs `samples/SerializationHeist`, which demonstrates the adjacent FSM_UserIO interaction handoff and then the separate FSM_Serialization byte proof. This sample is consumer-level integration evidence; it does not add FSM_UserIO to the primitive library's dependencies or prove a production FSM format. The current suite's latest count and coverage must always be read from a successful CI artifact; never infer it from this list alone.
+
+## Semantic interaction handoff — consumer-level integration
+
+The heist sample references `TheSingularityWorkshop.FSM_UserIO` `0.1.0-alpha.1`. Its adapter maps source-specific key observations to application-owned names and constructs real `SemanticIntent` values. The host still owns interpretation, validation, authorization, and execution. The serialization package remains independent; the sample's `RecoveryRecord` is a separate domain-owned value. Package CI runs this sample as part of the solution build.
 
 ## Concrete FSM format decisions — required before implementing an FSM serializer
 
@@ -96,6 +101,10 @@ Measure these separately:
 Vary payload size and FSM shape. Include typical and stress-sized cases, and report throughput/latency plus allocation and payload bytes. Keep correctness assertions enabled outside the timed region. Use identical semantic inputs and compare the same commit/runtime where possible.
 
 The decision output should distinguish: end-to-end FSM_COS improvement, serializer overhead, copying cost, allocation cost, and any snapshot-consistency cost. These are related but not interchangeable measurements.
+
+## Review-branch integration evidence — PR #14
+
+Package CI #307 and #308 passed the executable FSM_UserIO + FSM_Serialization consumer proof, Release build, xUnit suite, 100% line and branch coverage gates, package creation, and artifact uploads. NuGet publication was skipped. Pages Preview #31, #32, and #33 passed and uploaded artifact-only previews; no public deployment occurred. This consumer proof does not close the L1/L2 production-format gates below.
 
 ## Current verification evidence
 
