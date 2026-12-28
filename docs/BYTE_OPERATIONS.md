@@ -33,6 +33,8 @@ The package does not impose a universal field order, numeric encoding, string fo
 
 If a fixed-size field requires N bytes, the unpacker must account for short reads and end-of-input. The example tests throw EndOfStreamException when a four-byte integer cannot be read completely. Do not assume every implementation of IBinaryStream will fill a requested buffer in one call.
 
+**Package-version compatibility:** the `IBinaryStream.ReadExactly` convenience extension is present in the current development source, but it is not part of the published NuGet `1.0.0` API. Consumers using the published package must keep a small compatibility read loop or use their own until a package version containing the extension is released. Consumers compiling against this repository's development source should use the shared extension directly. Do not silently assume source-only APIs exist in the published package.
+
 ## Two directions, three contracts
 
 - **IBinaryPackable**: writes a representation.
