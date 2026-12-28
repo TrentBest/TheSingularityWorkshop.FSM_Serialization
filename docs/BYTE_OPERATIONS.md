@@ -50,6 +50,21 @@ This separation lets a write-only producer, read-only consumer, or round-trip va
 
 The adapter does not add buffering, byte-order conversion, schema interpretation, or capability emulation. Operations such as Position and Length can fail when the underlying .NET Stream does not support them. Check CanRead and CanWrite before attempting the corresponding operation.
 
+## Choose the adapter to control copying
+
+The two adapters intentionally have different ownership and copying behavior:
+
+- **Read-only existing bytes:** wrap the existing array in a read-only .NET memory stream, then adapt it. This reuses the caller's array without copying the payload:
+  ```csharp
+  using var input = new StreamBinaryStream(new MemoryStream(payload, writable: false));
+  ```
+  The adapter owns and disposes the wrapped stream. `CanWrite` is false.
+- **Mutable in-memory output:** use `MemoryBinaryStream`. Its byte-array constructor copies the supplied bytes into an expandable, owned buffer; this is appropriate when the stream must be writable, but unnecessary for read-only input.
+- **Materializing output:** `MemoryBinaryStream.ToArray()` returns a new array. Call it once at the ownership boundary, not repeatedly inside a write loop.
+- **Existing file/network streams:** adapt the stream with `StreamBinaryStream` and keep operations streaming. Avoid converting the whole payload to an array unless the receiving API requires ownership of a contiguous byte array.
+
+This is a call-site choice, not an implicit optimization performed by the package. Preserve the read/write capability and lifetime contract when choosing an adapter.
+
 ## Review checklist for a concrete format
 
 Before bytes become a long-lived contract, specify and test:
