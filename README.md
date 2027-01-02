@@ -4,9 +4,9 @@
 
 [**Open the interactive documentation site ↗**](https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/)
 
-[**Play The Serialization Heist — The Byte Crossing ↗**](https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/serialization-heist.html) · [Runnable .NET proof sample](samples/SerializationHeist)
+[**Review the first-person byte-recovery expedition draft ↗**](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/pull/14) · [Original byte-crossing mission](https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/serialization-heist.html) · [Runnable FSM_UserIO + Serialization .NET proof](samples/SerializationHeist)
 
-The browser mission is a pedagogical simulation; the separate console sample and xUnit fixture exercise the actual .NET byte-stream contracts.
+The browser FPS draft is a deterministic, seven-station teaching simulation in a procedural WebGL recovery facility (with a ray-cast fallback): visitors select domain cargo, configure a format, generate bytes, test short/truncated reads, reconstruct a new object, and inspect package evidence. It does not execute the .NET assembly or claim a production Renderer integration. Its surface adapter labels observations as semantic intents. The separate console sample uses the actual FSM_UserIO `SemanticIntent` type and FSM_Serialization byte-stream contracts; the xUnit fixture independently exercises the serialization implementation.
 
 
 [![Verify](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/workflows/build.yml/badge.svg)](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/workflows/build.yml)

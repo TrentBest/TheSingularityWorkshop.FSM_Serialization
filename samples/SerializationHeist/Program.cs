@@ -1,8 +1,17 @@
 using System.Buffers.Binary;
 using TheSingularityWorkshop.FSM_Serialization;
+using TheSingularityWorkshop.FSM_UserIO;
 
-Console.WriteLine("THE SERIALIZATION HEIST — PACKAGE-BACKED CONSOLE PROOF");
+Console.WriteLine("THE SERIALIZATION HEIST — USERIO + SERIALIZATION CONSUMER PROOF");
 Console.WriteLine();
+
+SemanticIntent movement = HeistIntentAdapter.TranslateKeyObservation("KeyW");
+SemanticIntent recovery = HeistIntentAdapter.TranslateKeyObservation("KeyE", "vault");
+if (movement.Name != "heist.move.forward" || recovery.Name != "heist.vault.recover-ledger")
+    return Fail("Surface observations were not translated into the expected semantic intents.");
+
+Console.WriteLine($"0. FSM_UserIO carried application-owned intents: {movement.Name}, {recovery.Name}");
+Console.WriteLine("   The surface adapter translated observations; host policy remains the authority.");
 
 var source = new RecoveryRecord(0x10203040, 87, -12);
 using var outbound = new MemoryBinaryStream();
@@ -54,7 +63,7 @@ for (int length = 0; length < bytes.Length; length++)
 
 Console.WriteLine($"3. Rejected all {bytes.Length} truncated prefixes without partial mutation.");
 Console.WriteLine();
-Console.WriteLine("PASS — semantic ownership stayed with the domain type; the package supplied the byte stream boundary.");
+Console.WriteLine("PASS — FSM_UserIO carried semantic interaction; FSM_Serialization supplied the byte boundary; the domain type owned the wire format.");
 return 0;
 
 static int Fail(string message)
